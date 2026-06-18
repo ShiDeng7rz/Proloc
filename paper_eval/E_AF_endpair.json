@@ -1,0 +1,118 @@
+{
+  "method": "Ours-E-AF-endpair",
+  "method_type": "ours-af",
+  "per_sample_path": "residue_classify_esm2_protst_attn_af_output_ablation_E_film_af_raw/test_results_endpair/ckpt_epoch_5.json",
+  "raw_benchmark_path": "/home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/test.jsonl.gz",
+  "match_stats": {
+    "matched": 49432,
+    "unmatched": 0,
+    "no_topk": 0
+  },
+  "metrics": {
+    "overall": {
+      "n_samples": 49432.0,
+      "recall@1": 0.7746233629684861,
+      "precision@1": 0.8282409749479644,
+      "f1@1": 0.775309798408362,
+      "iou@1": 0.7320470092957363,
+      "boundary_mae@1": 80.26986567405729,
+      "hit_at_pm2@1": 0.4899255542968118,
+      "hit_at_pm5@1": 0.5810203916491342,
+      "iou_best@10": 0.8051914571297206,
+      "hit_at_pm2@10": 0.5253074931218644,
+      "hit_at_pm5@10": 0.6244942547337757
+    },
+    "domain": {
+      "n_samples": 36547.0,
+      "recall@1": 0.7862785426631499,
+      "precision@1": 0.8567953002340439,
+      "f1@1": 0.7898265230187267,
+      "iou@1": 0.7443379801355011,
+      "boundary_mae@1": 80.59695734259994,
+      "hit_at_pm2@1": 0.41445262265028593,
+      "hit_at_pm5@1": 0.5276766902892166,
+      "iou_best@10": 0.8060081097937759,
+      "hit_at_pm2@10": 0.42799682600487043,
+      "hit_at_pm5@10": 0.5493474156565519
+    },
+    "site": {
+      "n_samples": 12885.0,
+      "recall@1": 0.7415646239462668,
+      "precision@1": 0.7472495177317078,
+      "f1@1": 0.7341345764964228,
+      "iou@1": 0.6971849129602434,
+      "boundary_mae@1": 79.34210322079937,
+      "hit_at_pm2@1": 0.7039968956150563,
+      "hit_at_pm5@1": 0.7323244082266201,
+      "iou_best@10": 0.8028751044005175,
+      "hit_at_pm2@10": 0.8013193636010866,
+      "hit_at_pm5@10": 0.8376406674427629
+    }
+  },
+  "multi_gt_metrics": {
+    "overall": {
+      "n_groups": 47701.0,
+      "n_groups_multi": 1624.0,
+      "n_gt_spans": 1.0340454078530847,
+      "multi_site_mean_iou@10": 0.8096745905305263,
+      "multi_site_recall@10_iou30": 0.915504916039496,
+      "multi_site_all_hit@10_iou30": 0.911406469466049,
+      "multi_site_recall@10_iou50": 0.8633257164420033,
+      "multi_site_all_hit@10_iou50": 0.8581371459717826,
+      "multi_site_recall@10_iou70": 0.7862728244690887,
+      "multi_site_all_hit@10_iou70": 0.7810318441961385
+    },
+    "domain": {
+      "n_groups": 36547.0,
+      "n_groups_multi": 0.0,
+      "n_gt_spans": 1.0,
+      "multi_site_mean_iou@10": 0.8060081097937759,
+      "multi_site_recall@10_iou30": 0.9165458177141763,
+      "multi_site_all_hit@10_iou30": 0.9165458177141763,
+      "multi_site_recall@10_iou50": 0.8555284975510986,
+      "multi_site_all_hit@10_iou50": 0.8555284975510986,
+      "multi_site_recall@10_iou70": 0.7635373628478398,
+      "multi_site_all_hit@10_iou70": 0.7635373628478398
+    },
+    "site": {
+      "n_groups": 11154.0,
+      "n_groups_multi": 1624.0,
+      "n_gt_spans": 1.145597991751838,
+      "multi_site_mean_iou@10": 0.8216881167528582,
+      "multi_site_recall@10_iou30": 0.9120943159404697,
+      "multi_site_all_hit@10_iou30": 0.8945669714900484,
+      "multi_site_recall@10_iou50": 0.8888739465662543,
+      "multi_site_all_hit@10_iou50": 0.8666845974538282,
+      "multi_site_recall@10_iou70": 0.8607674376905146,
+      "multi_site_all_hit@10_iou70": 0.8383539537385691
+    },
+    "visible_multi": {
+      "n_groups": 1624.0,
+      "n_groups_multi": 1624.0,
+      "n_gt_spans": 2.0,
+      "multi_site_mean_iou@10": 0.7168657500528526,
+      "multi_site_recall@10_iou30": 0.813115763546798,
+      "multi_site_all_hit@10_iou30": 0.6927339901477833,
+      "multi_site_recall@10_iou50": 0.7607758620689655,
+      "multi_site_all_hit@10_iou50": 0.6083743842364532,
+      "multi_site_recall@10_iou70": 0.7179802955665024,
+      "multi_site_all_hit@10_iou70": 0.5640394088669951
+    },
+    "visible_multi_site": {
+      "n_groups": 1624.0,
+      "n_groups_multi": 1624.0,
+      "n_gt_spans": 2.0,
+      "multi_site_mean_iou@10": 0.7168657500528526,
+      "multi_site_recall@10_iou30": 0.813115763546798,
+      "multi_site_all_hit@10_iou30": 0.6927339901477833,
+      "multi_site_recall@10_iou50": 0.7607758620689655,
+      "multi_site_all_hit@10_iou50": 0.6083743842364532,
+      "multi_site_recall@10_iou70": 0.7179802955665024,
+      "multi_site_all_hit@10_iou70": 0.5640394088669951
+    },
+    "visible_multi_domain": {
+      "n_groups": 0.0,
+      "n_groups_multi": 0.0
+    }
+  }
+}

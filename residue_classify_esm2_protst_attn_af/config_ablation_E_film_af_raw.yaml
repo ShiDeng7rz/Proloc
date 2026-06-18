@@ -1,0 +1,114 @@
+# Ablation Variant E: FiLM + AF, no AdaLN.
+#
+# Architecture: Raw-Attn baseline (FiLM + xattn + conv) + AnchorFreeAuxHead.
+#   - use_film: true               (keep FiLM as in baseline)
+#   - use_adaln_zero: false        (no post-xattn AdaLN)
+#   - use_adaln_pre_xattn: false   (no pre-xattn AdaLN)
+#   - use_anchor_free: true        (add AF)
+#
+# Purpose: isolates AF contribution by adding it on top of A (Raw-Attn baseline)
+# WITHOUT any AdaLN. Comparing E vs A → AF alone effect.
+# Comparing E vs C → AdaLN-post effect (when AF is present).
+#
+# Training: joint (freeze_backbone_stage1: false), warm-start from A best
+# valid ckpt to give Dense decoder a strong head start; AF is new.
+#
+# ⚠ init_checkpoint MUST be replaced with A's (Raw-Attn raw) best valid ckpt
+#   path before launching.
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_ablation_E_film_af_raw/
+
+# ======================== Data ========================
+data:
+  use_cache: false
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/valid_5k.jsonl.gz
+  max_seq_len: 1022
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+# ======================== Protein Encoder (RAW ESM-2-650M, frozen) ========================
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+proj_dim: 512
+interaction: film
+
+# ======================== Head ========================
+head:
+  use_film: true               # ← keep FiLM (like baseline A)
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  # AdaLN: both off (isolates AF contribution alone)
+  use_adaln_zero: false
+  use_adaln_pre_xattn: false
+
+  # AF: enabled, tuned for raw short sites
+  use_anchor_free: true
+  af_hidden_dim: 256
+
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+
+  af_decode_method: both
+  af_top_k: 10
+  af_nms_iou: 0.3              # ← lowered from 0.5 for raw
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 64   # ← bumped from 32 for raw
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 2        # ← lowered from 5 to allow 4-residue sites
+  af_max_span_length: 500
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+# Don't reload ProtST overlay — A's warm-start ckpt already contains the
+# trained text overlay.
+protst_checkpoint: null
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+aux_iou_weight: 0.5
+
+# ======================== Optimizer ========================
+optimizer:
+  lr: 5.0e-4
+  weight_decay: 0.01
+
+# ======================== Training ========================
+train:
+  # ⚠ REPLACE with Phase 1 A's (Raw-Attn baseline raw) best valid ckpt.
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_raw_attn/output_raw/ckpt_epoch_8.pth
+
+  freeze_backbone_stage1: false   # ← JOINT training
+  num_epoch: 10
+  save_every: 1
+  save_every_steps: 0
+
+# ======================== Metric Eval ========================
+metric_eval:
+  enabled: true
+  max_samples: 0
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100

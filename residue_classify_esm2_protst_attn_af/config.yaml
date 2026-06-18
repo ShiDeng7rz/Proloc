@@ -1,0 +1,172 @@
+# TexPat-AF Stage 1 — anchor-free span grounding layer on FiLM+Attention.
+#
+# Stage 1 (this config): backbone (protein/text encoders + FiLM + xattn + conv
+# tower + classifier) is frozen, only adaln_fusion + anchor_free_aux_head are
+# trained. Warm-starts from the attention baseline checkpoint that reached
+# valid_patch_iou=0.8208 (ckpt_epoch_9.pth).
+#
+# Stage 2 (separate config, run after Stage 1 finishes): unfreeze everything,
+# lr=1e-4, ~5 epochs from Stage 1 best.pt.
+#
+# Entry point: python script-AF/run_residue_classify_attn_af.py -c <this>
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_stage1/
+
+# ============================== Data ==========================================
+# Stage 1 trains only adaln_fusion + anchor_free_aux_head, and both ProtST
+# encoders are frozen — so we can skip the 650M ESM-2 forward by reading
+# pre-computed frozen-encoder features from a packed cache. This gives ~10-15x
+# speedup vs. live mode (≈ 1.5h/epoch on 4× RTX 4090 instead of 14h).
+#
+# The cache must have been built with cache_text_token_features=true and packed
+# format (format_version >= 2). To rebuild, run tex2pat-pylate's
+# cache_official_protst_features.py + pack_official_protst_features.py against
+# the same train/valid/test jsonl.gz files used by the live path.
+#
+# To revert to the live path (e.g., debugging a cache problem), set
+# ``use_cache: false`` here. ``train_file`` / ``valid_file`` are still kept so
+# the live path remains a one-line revert.
+data:
+  use_cache: true
+  cache_dir: /home/zfs01/liups/tex2pat_feature_cache/protst_official_v2_packed_det
+
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  max_seq_len: 1022          # ESM-2 limit
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+# ============================== Protein encoder (frozen) =====================
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+# ============================== Model =========================================
+proj_dim: 512
+# ``interaction`` is unused by the attn entry point (the head builds its own
+# FiLM + xattn + conv), retained for config-schema parity.
+interaction: film
+
+# ============================== Head =========================================
+# Inherits everything from the attention baseline AND adds two new flags:
+#   use_adaln_zero=true  → insert AdaLN-zero residual after cross-attention
+#   use_anchor_free=true → add anchor-free aux head (start/end/length)
+head:
+  # ---- ProtST attention baseline (kept exactly as in
+  # residue_classify_esm2_protst_attn/config.yaml). ----
+  use_film: true
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  # ---- TexPat-AF additions ----
+  use_adaln_zero: true
+  use_anchor_free: true
+  af_hidden_dim: 256
+
+  # AF composite-loss weights. Small boundary weights so the in-span path
+  # (ProtST original BCE + soft_iou) dominates early training and the strong
+  # backbone is not disturbed before AdaLN α has grown.
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+
+  # AF decoding hyperparams. Hard candidate caps keep decode O(max_start *
+  # max_end_per_start); never O(L^2). Fallback in the decoder guarantees
+  # every sample produces at least one span, so af_decode_coverage stays ≈ 1.
+  af_decode_method: both     # one of: length / end_pair / both
+  af_top_k: 10
+  af_nms_iou: 0.5
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 32
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 5
+  af_max_span_length: 500
+
+  # Sliding-window metric windows. ⚠ For paper Table 1 comparisons against the
+  # historical sliding-window baseline, you MUST override this to match those
+  # exact window sizes. The default below is only for AF-vs-SW on the same
+  # checkpoint inside this run (where the windowing choice is consistent
+  # within the comparison).
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+# Load ProtST overlay weights (silently skips logit_scale / region_attn etc.)
+protst_checkpoint: /home/zfs01/liups/ProtST-main/checkpoints/protst_esm2.pth
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+# ============================== Loss =========================================
+# ProtST in-span path: BCE + 0.5 * (1 - soft_iou). Anchor-free path adds focal
+# BCE on start/end and L1 on length at GT-start positions (weights in head:).
+aux_iou_weight: 0.5
+
+# ============================== Optimizer ====================================
+# When head.use_adaln_zero=true the entry-point builds TWO parameter groups:
+#   anchor_free_aux_head.* + everything-else-trainable  →  lr=5e-4 (base)
+#   adaln_fusion.*                                       →  lr=1e-4 (base/5)
+# In Stage 1 (freeze_backbone_stage1=true), "everything-else-trainable" is
+# essentially empty — only the anchor-free head and AdaLN train.
+optimizer:
+  lr: 5.0e-4
+  weight_decay: 0.01
+
+# ============================== Training =====================================
+train:
+  # **Required** when head.use_anchor_free or head.use_adaln_zero is true.
+  # We point to ckpt_epoch_9.pth because it had the highest valid_patch_iou
+  # (0.8208) in the attention baseline run. Override via CLI if you want to
+  # warm-start from a different checkpoint.
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_output/ckpt_epoch_9.pth
+
+  # Stage-1 default: keep the strong attention backbone fixed and let only
+  # adaln_fusion + anchor_free_aux_head train. This protects the 0.82 baseline
+  # from being disturbed by the new head's early-epoch noise.
+  # Override to false (and use a lower lr, e.g. 1e-4) for the Stage-2 joint
+  # fine-tune. The flag is silently ignored when both use_adaln_zero and
+  # use_anchor_free are false (baseline-equivalence mode).
+  freeze_backbone_stage1: true
+
+  num_epoch: 10
+  save_every: 1
+  # 0 = only end-of-epoch save+eval. With cached mode each epoch is ~1.5-3 h,
+  # so mid-epoch checkpoints add little safety margin but a lot of disk I/O
+  # (each ckpt ≈ 6 GB because it carries the frozen ESM-2 + text encoder
+  # weights). Set to a positive integer (e.g. 1500) only if you specifically
+  # want intra-epoch metric points.
+  save_every_steps: 0
+
+# ============================== Metric eval ===================================
+# Same protocol as the attention baseline; the entry point additionally folds
+# in 7 af_* + 8 sw_* metrics when use_anchor_free=true.
+metric_eval:
+  enabled: true
+  # ``eval_sample_id_file`` selects a sample_id subset for evaluation. When set,
+  # the cached metric eval runs only on the listed sample_ids (mapped through
+  # ``eval_cache_source_jsonl`` to cache indices). This is how we align with
+  # the ProtST attention baseline's valid_5k metric so the numbers are
+  # apples-to-apples (baseline patch_iou=0.8208 was reported on these same
+  # 4999 samples). Set both to null to fall back to ``max_samples``.
+  eval_sample_id_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  eval_cache_source_jsonl: /home/zfs01/liups/tex2pat-pylate/datasets/valid.jsonl.gz
+  max_samples: 0             # ignored when eval_sample_id_file is set
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100

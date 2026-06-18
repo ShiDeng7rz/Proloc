@@ -1,0 +1,116 @@
+{
+  "method": "MMseqs2 homology transfer",
+  "predictions": "paper_eval/homology_transfer/mmseqs_interpro_minimal/homology_transfer_predictions.jsonl",
+  "metrics": {
+    "overall": {
+      "n_samples": 49432.0,
+      "iou@1": 0.7365512196536064,
+      "recall@1": 0.7865488590324934,
+      "precision@1": 0.7906730297503954,
+      "f1@1": 0.7849313919882497,
+      "boundary_mae@1": 60.467207476938015,
+      "hit_at_pm2@1": 0.3221395047742353,
+      "hit_at_pm5@1": 0.476614338889788,
+      "iou_best@10": 0.8861959495448055,
+      "hit_at_pm2@10": 0.6110414306522091,
+      "hit_at_pm5@10": 0.7531356206505907,
+      "has_prediction": 0.9730943518368668
+    },
+    "domain": {
+      "n_samples": 36547.0,
+      "iou@1": 0.7975835582711983,
+      "recall@1": 0.848977854762782,
+      "precision@1": 0.8541191840468138,
+      "f1@1": 0.8467242572328614,
+      "boundary_mae@1": 52.89722822666703,
+      "hit_at_pm2@1": 0.26543902372287737,
+      "hit_at_pm5@1": 0.43262100856431446,
+      "iou_best@10": 0.8984221989473156,
+      "hit_at_pm2@10": 0.5401811366186007,
+      "hit_at_pm5@10": 0.7068979670013955,
+      "has_prediction": 0.9705037349166826
+    },
+    "site": {
+      "n_samples": 12885.0,
+      "iou@1": 0.5634391607124613,
+      "recall@1": 0.6094753233743192,
+      "precision@1": 0.6107144266404287,
+      "f1@1": 0.6096621761484647,
+      "boundary_mae@1": 81.93868839736128,
+      "hit_at_pm2@1": 0.48296468762126504,
+      "hit_at_pm5@1": 0.6013969732246799,
+      "iou_best@10": 0.8515174290237049,
+      "hit_at_pm2@10": 0.8120294916569655,
+      "hit_at_pm5@10": 0.8842840512223515,
+      "has_prediction": 0.9804423748544819
+    }
+  },
+  "multi_gt_metrics": {
+    "overall": {
+      "n_groups": 47701.0,
+      "n_groups_multi": 1731.0,
+      "multi_site_recall@10_iou30": 0.945850191819878,
+      "multi_site_all_hit@10_iou30": 0.9435441604997798,
+      "multi_site_recall@10_iou50": 0.9314060501876271,
+      "multi_site_all_hit@10_iou50": 0.9285968847613257,
+      "multi_site_recall@10_iou70": 0.8978952223223832,
+      "multi_site_all_hit@10_iou70": 0.8928953271419886,
+      "multi_site_mean_iou@10": 0.8902328871629295
+    },
+    "site": {
+      "n_groups": 11154.0,
+      "n_groups_multi": 1731.0,
+      "multi_site_recall@10_iou30": 0.9203873050026896,
+      "multi_site_all_hit@10_iou30": 0.9105253720638335,
+      "multi_site_recall@10_iou50": 0.8980634749865519,
+      "multi_site_all_hit@10_iou50": 0.8860498475883092,
+      "multi_site_recall@10_iou70": 0.8487986372601757,
+      "multi_site_all_hit@10_iou70": 0.8274161735700197,
+      "multi_site_mean_iou@10": 0.8633999323677752
+    },
+    "domain": {
+      "n_groups": 36547.0,
+      "n_groups_multi": 0.0,
+      "multi_site_recall@10_iou30": 0.9536213642706651,
+      "multi_site_all_hit@10_iou30": 0.9536213642706651,
+      "multi_site_recall@10_iou50": 0.9415820723999234,
+      "multi_site_all_hit@10_iou50": 0.9415820723999234,
+      "multi_site_recall@10_iou70": 0.9128793060989958,
+      "multi_site_all_hit@10_iou70": 0.9128793060989958,
+      "multi_site_mean_iou@10": 0.8984221989473156
+    },
+    "visible_multi": {
+      "n_groups": 1731.0,
+      "n_groups_multi": 1731.0,
+      "multi_site_recall@10_iou30": 0.8705950317735413,
+      "multi_site_all_hit@10_iou30": 0.8070479491623339,
+      "multi_site_recall@10_iou50": 0.8336221837088388,
+      "multi_site_all_hit@10_iou50": 0.756210283073368,
+      "multi_site_recall@10_iou70": 0.7258809936452918,
+      "multi_site_all_hit@10_iou70": 0.5880993645291739,
+      "multi_site_mean_iou@10": 0.7749504490700215
+    },
+    "visible_multi_site": {
+      "n_groups": 1731.0,
+      "n_groups_multi": 1731.0,
+      "multi_site_recall@10_iou30": 0.8705950317735413,
+      "multi_site_all_hit@10_iou30": 0.8070479491623339,
+      "multi_site_recall@10_iou50": 0.8336221837088388,
+      "multi_site_all_hit@10_iou50": 0.756210283073368,
+      "multi_site_recall@10_iou70": 0.7258809936452918,
+      "multi_site_all_hit@10_iou70": 0.5880993645291739,
+      "multi_site_mean_iou@10": 0.7749504490700215
+    },
+    "visible_multi_domain": {
+      "n_groups": 0.0,
+      "n_groups_multi": 0.0,
+      "multi_site_recall@10_iou30": 0.0,
+      "multi_site_all_hit@10_iou30": 0.0,
+      "multi_site_recall@10_iou50": 0.0,
+      "multi_site_all_hit@10_iou50": 0.0,
+      "multi_site_recall@10_iou70": 0.0,
+      "multi_site_all_hit@10_iou70": 0.0,
+      "multi_site_mean_iou@10": 0.0
+    }
+  }
+}

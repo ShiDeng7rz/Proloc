@@ -1,0 +1,2185 @@
+{
+  "domain_recommended": [
+    {
+      "sample_id": "2898a29bca005ed5dbe1b6b17a6d4d090f17cc7d",
+      "protein_id": "A0A022QBM4",
+      "interpro_id": "IPR001305",
+      "function_text": "Heat shock protein DnaJ, cysteine-rich domain",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 281,
+      "gold_span_0based": [
+        50,
+        132
+      ],
+      "gold_length": 82,
+      "direct_only_topk_spans": [
+        [
+          50,
+          132,
+          0.9745029807090759
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          50,
+          132,
+          0.9721800088882446
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          50,
+          132,
+          0.8356553400302289
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MGGGDYTNPFDIFDSLFDNLNTGGRGSRNRATEGEDQLHNLVLNFKDAIFGIEKEIEITRLESCNTCKGSGAKPETRSSKCSTCGGQGQVITSARTPLGVFQQVMTCPNCNGAGEISTPCSTCRGEGRVKKSKRISLKVPAGVDSGSRLRVRSEGNAGRRGGPPGDLFVMIEVLSDSVLKRDDTNILYTCKLSYIDAILGTTMKVPTVDGIVDLKIPCGTQPGTTLVMAKKGVPFLNKSNRRGDQLVKVQVEIPKRLSVEEKKLIEELSELNKAKATASRR",
+      "sequence_window_pm50": {
+        "start0": 0,
+        "end0": 182,
+        "sequence": "MGGGDYTNPFDIFDSLFDNLNTGGRGSRNRATEGEDQLHNLVLNFKDAIFGIEKEIEITRLESCNTCKGSGAKPETRSSKCSTCGGQGQVITSARTPLGVFQQVMTCPNCNGAGEISTPCSTCRGEGRVKKSKRISLKVPAGVDSGSRLRVRSEGNAGRRGGPPGDLFVMIEVLSDSVLKRD"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "1beb50e7d32f012f415fb2818f74ff746298d328",
+      "protein_id": "A0A087BRK9",
+      "interpro_id": "IPR011608",
+      "function_text": "PRD domain",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 286,
+      "gold_span_0based": [
+        71,
+        177
+      ],
+      "gold_length": 106,
+      "direct_only_topk_spans": [
+        [
+          71,
+          177,
+          0.9447305202484131
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          71,
+          177,
+          0.9420426487922668
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          71,
+          177,
+          0.6753784223229751
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MTLRKDAMEILRVFNNNVVLAKGGDGGEVILTGRGLGFQAKPGQTVDESKVVRTFVPSDGRDPDHLAQMLADIPPEIIRVVVESMQETGLGERETGSTTLVMALSDHVANAVERVRRGIDITYPLLGEVSNLYPQEYAQGRAMLASLNARLDVTLPDGEATALAMHLVNAGFATGDLSYTYTMTGVIQQLLDIIDHSYGITLDRSSVNVGRFITHLRYLFVRIHQHQQLTDEPAPVMKVIRESYPAALRCARTIASLLELRLDTDISDDEIAYLAMHVARVTGHAS",
+      "sequence_window_pm50": {
+        "start0": 21,
+        "end0": 227,
+        "sequence": "KGGDGGEVILTGRGLGFQAKPGQTVDESKVVRTFVPSDGRDPDHLAQMLADIPPEIIRVVVESMQETGLGERETGSTTLVMALSDHVANAVERVRRGIDITYPLLGEVSNLYPQEYAQGRAMLASLNARLDVTLPDGEATALAMHLVNAGFATGDLSYTYTMTGVIQQLLDIIDHSYGITLDRSSVNVGRFITHLRYLFVRIHQHQ"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "6fd84831a5839a27d06c0e83a86238fb655000fc",
+      "protein_id": "A0A016SJ90",
+      "interpro_id": "IPR034237",
+      "function_text": "FOX1, RNA recognition motif",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 337,
+      "gold_span_0based": [
+        196,
+        272
+      ],
+      "gold_length": 76,
+      "direct_only_topk_spans": [
+        [
+          196,
+          272,
+          0.9680002331733704
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          196,
+          272,
+          0.9725323915481567
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          196,
+          272,
+          0.884524331214962
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MLYAVSLGLSFLKHSRRDSRAADEANCVSRRCSTHFCPCQSVRNSFIIAMAELVSFDESMQALYQLTGTTGQSFQGQALGVGLIPGVSPALLQHFHAAQHPQLVAVSAANIQAQHGMVLSSGSSVMANQLESADKHKGQMCFKEEQQAEFDLQLQIQQQLAGIGPQLPSSQAQVASVPQTDPGTSSETDAGTDAAPKRLHVSNIPFRFRDPDLRMMFEKFGPVMDVEIIFNERGSKGFGFVTMEKAADAEKARQELHGSMVEGRKVEVNCATARIHTKKVKTLPGTDSFLSDLLLRILTREEVTSFSWMRFSHPKSLILQYALVALNIFETPCLNLF",
+      "sequence_window_pm50": {
+        "start0": 146,
+        "end0": 322,
+        "sequence": "QAEFDLQLQIQQQLAGIGPQLPSSQAQVASVPQTDPGTSSETDAGTDAAPKRLHVSNIPFRFRDPDLRMMFEKFGPVMDVEIIFNERGSKGFGFVTMEKAADAEKARQELHGSMVEGRKVEVNCATARIHTKKVKTLPGTDSFLSDLLLRILTREEVTSFSWMRFSHPKSLILQYA"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "9d37a38727f32a60e73b63951612e2c68b856143",
+      "protein_id": "A0A062XXM8",
+      "interpro_id": "IPR003141",
+      "function_text": "Polymerase/histidinol phosphatase, N-terminal",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 347,
+      "gold_span_0based": [
+        113,
+        194
+      ],
+      "gold_length": 81,
+      "direct_only_topk_spans": [
+        [
+          113,
+          194,
+          0.9672547578811646
+        ],
+        [
+          253,
+          264,
+          0.7577724456787109
+        ],
+        [
+          285,
+          294,
+          0.6845924854278564
+        ],
+        [
+          329,
+          333,
+          0.5344926118850708
+        ],
+        [
+          326,
+          328,
+          0.5246760845184326
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          113,
+          194,
+          0.9507367014884949
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          113,
+          194,
+          0.8074399895535578
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MVSNRALAEALFRLAESFPPGDARLAYLRAAYAVFDEPKEVAAARRLPAGIPFEVLPTVSLLARCRGEDALAAAAARFSGGYSGHRQGLARQGFFSAAEVLALPVEEQARKLRGAVHFHTRASDGSSSLETMAHALRRRGYFWAVVTDHTQGLACVNGMDSRALELQKRAIARWNERHGDELELVPGVEAEILENGRLDVPRSHRQGLVVLAGLHTGLGSSRDQTSRLLRALEEPGVFALAHPKGRLFARRPGIRANWEKVFAAAAAAGVLLEINGFPRRQDLEPTLAKLALELGCRFVLGSDAHHPRHLVFDRWALAIATAAGVPPERVVNFQPLGRALESPGALS",
+      "sequence_window_pm50": {
+        "start0": 63,
+        "end0": 244,
+        "sequence": "RCRGEDALAAAAARFSGGYSGHRQGLARQGFFSAAEVLALPVEEQARKLRGAVHFHTRASDGSSSLETMAHALRRRGYFWAVVTDHTQGLACVNGMDSRALELQKRAIARWNERHGDELELVPGVEAEILENGRLDVPRSHRQGLVVLAGLHTGLGSSRDQTSRLLRALEEPGVFALAHPK"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "1f691feac54fabd8a157165bac73d0eb06452b7a",
+      "protein_id": "A0A061ACP0",
+      "interpro_id": "IPR000352",
+      "function_text": "Peptide chain release factor class I",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 365,
+      "gold_span_0based": [
+        224,
+        335
+      ],
+      "gold_length": 111,
+      "direct_only_topk_spans": [
+        [
+          224,
+          335,
+          0.976993203163147
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          224,
+          335,
+          0.9777604937553406
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          224,
+          335,
+          0.7252581922442936
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MEKYEVNKTLESFGVTIQDLEKALNIEELSKRLLEIEKIMENPNFWNDTNQAKKLSLESNQLREKKHTIEKIRSQYEDTLIWLEDAKEGTDTWEILEEEIKDLDKKISEFEIEVLLNEPYDHHNVILELHPGAGGTESMDWCGILMRMYQRFAQLRGFKVEILNYLAGEEAGVKSVTMRISGDYAYGYLKSERGVHRLVRISPFDSNKRRHTSFVSCDVAPEFSDDIDIVIKDEDIRLDTFQSSGAGGQSVNTTYSAVRITHIPTNIVISMQNERSQIKNKEAAMNILKSKLIQRELEEKQAQMAQLKGEKADIGWGSQIRSYVFQPYQMVKDHRTNYEVGNIQSVMDGDLDGFINAYLKSKKHD",
+      "sequence_window_pm50": {
+        "start0": 174,
+        "end0": 365,
+        "sequence": "SVTMRISGDYAYGYLKSERGVHRLVRISPFDSNKRRHTSFVSCDVAPEFSDDIDIVIKDEDIRLDTFQSSGAGGQSVNTTYSAVRITHIPTNIVISMQNERSQIKNKEAAMNILKSKLIQRELEEKQAQMAQLKGEKADIGWGSQIRSYVFQPYQMVKDHRTNYEVGNIQSVMDGDLDGFINAYLKSKKHD"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "c10e798daf85f7dbc30765638b855e7b5a9dfa5c",
+      "protein_id": "A0A059FPU1",
+      "interpro_id": "IPR006108",
+      "function_text": "3-hydroxyacyl-CoA dehydrogenase, C-terminal",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 375,
+      "gold_span_0based": [
+        219,
+        304
+      ],
+      "gold_length": 85,
+      "direct_only_topk_spans": [
+        [
+          219,
+          304,
+          0.9689270257949829
+        ],
+        [
+          349,
+          355,
+          0.6081922650337219
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          219,
+          304,
+          0.9741336107254028
+        ],
+        [
+          345,
+          357,
+          0.7964958548545837
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          219,
+          304,
+          0.9204449213589783
+        ],
+        [
+          344,
+          375,
+          0.24191324384030466
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MPAISMTPEEVSAYIAQAGRDAWIVPDVPANTPRRPIAKVGVIGAGTMGGGISMNFASVGIPVVILEQKQEALDRGLAVVRGNYQRSADNGRFPQEEVGERMDRLSGTLDMTAFADCDLIIEAVFEDMDLKKKIFTDLDRIAKPGAILATNTSALDIDEIASVTARPQDVIGLHFFSPANVMKLLEIVRADHTADDVIMTCMDLARTINKIATLVGVCPGFVGNRILFARQAQAQKLVSQGAMPWDVDAALNQFGFRMGPYQMSDLAGLDIGWKKGAKTANPIRDALCELDRRGQKTGAGYYDYDENRRPIPSDVTARIIAEVTGVAAGSAPAPSEIIAACIHPMINEGLKILEEKKAQRASDIDIVWLNGYGWA",
+      "sequence_window_pm50": {
+        "start0": 169,
+        "end0": 354,
+        "sequence": "VIGLHFFSPANVMKLLEIVRADHTADDVIMTCMDLARTINKIATLVGVCPGFVGNRILFARQAQAQKLVSQGAMPWDVDAALNQFGFRMGPYQMSDLAGLDIGWKKGAKTANPIRDALCELDRRGQKTGAGYYDYDENRRPIPSDVTARIIAEVTGVAAGSAPAPSEIIAACIHPMINEGLKILE"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "5ef229f3dcc7dc0508bc6457140ba82b4bb24809",
+      "protein_id": "A0A010SQE8",
+      "interpro_id": "IPR058624",
+      "function_text": "Multidrug resistance protein MdtA-like, alpha-helical hairpin domain",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 397,
+      "gold_span_0based": [
+        115,
+        185
+      ],
+      "gold_length": 70,
+      "direct_only_topk_spans": [
+        [
+          115,
+          185,
+          0.9663711786270142
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          115,
+          185,
+          0.9696378707885742
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          115,
+          185,
+          0.6673035424745635
+        ],
+        [
+          115,
+          361,
+          0.08674278842602101
+        ],
+        [
+          356,
+          361,
+          9.293709701368034e-05
+        ],
+        [
+          356,
+          393,
+          4.695295929958189e-05
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MNAKPRVANPRHRALSWALLILLLGAGAGGFQWVKRAQAAPAKTEASAVPVQLTQVSQQDLPIWLSAIGNVQPLNSVNVRVRVDGELQKVLFKEGQTVNAGSLLAVIDPRVYQAQVAQAQALVAKDQAQLANLRVSLDRASKLAAAKAGPTQDVDTYRAELAAQQATVQADQAALDNARLQLEFTQVKAPLTGRTGQRLLDVGAIAHGAEATGLVTITQMNPISVAFAVSQDELPQILEENAKGALQVVAMTRDGHQEIARGRLSFIDSQVAAASGQIQLKAEFDNSANQLWPGELVSARLLVSTRQDVTVVPANAVQFGRQGNFVYVVGADQRVQPRQVDAAAVVDGKQWIRQGLAAGETVVVQGQSRIAPGVKVAPIKADEAAALAAATPVESAR",
+      "sequence_window_pm50": {
+        "start0": 65,
+        "end0": 235,
+        "sequence": "SAIGNVQPLNSVNVRVRVDGELQKVLFKEGQTVNAGSLLAVIDPRVYQAQVAQAQALVAKDQAQLANLRVSLDRASKLAAAKAGPTQDVDTYRAELAAQQATVQADQAALDNARLQLEFTQVKAPLTGRTGQRLLDVGAIAHGAEATGLVTITQMNPISVAFAVSQDELP"
+      },
+      "selection_score": 1.0
+    },
+    {
+      "sample_id": "829b501af572197746f85f41a4527ca8bc993a84",
+      "protein_id": "A0A023FMH7",
+      "interpro_id": "IPR033720",
+      "function_text": "Elongation factor Tu, domain 2",
+      "entry_type": "Domain",
+      "kind": "domain",
+      "site_type": null,
+      "sequence_length": 470,
+      "gold_span_0based": [
+        257,
+        344
+      ],
+      "gold_length": 87,
+      "direct_only_topk_spans": [
+        [
+          257,
+          344,
+          0.973408043384552
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          257,
+          344,
+          0.9740904569625854
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          257,
+          344,
+          0.8544753531722087
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MASTLLQRLVGSTQIPLKSLVGKQCSVPSASRLWIAQRFLATPTPATAKKVYQREKPHCNIGTIGHVDHGKTTLTAAITKVLAEEKLAAAKKYEEIDNAPEEQARGITINVAHVEYSTNNRHYSHTDCPGHADYIKNMITGTSQMDGAILVVAATDGAMPQTREHLLLAKQIGIEHIVVFLNKADAADKEMLELVEMELRELLTEFGFKGDEVPIVTGSALYALEDKDPEMGKQAVLKLLETVDSYIPTPVRDLDKPFLLPIEAVHSIPGRGTVVTGRLDRGTLKKGMDCEIMGHNKFMKSTVTGIETYHKILEEAQAGDQLGALIRGVKRDDVRRGMVLCKPGTVQQHDRFEAQVYVLKKEEGGKDKPILKYYQPIVYSRTFDCVSRVFFEGRDMVMPGEDAKLEIRLLKPMALEQGQRFTLREGHVTAGTGVVTKILPNLNEDERKDLGKSQKQREREALKKAQQKAS",
+      "sequence_window_pm50": {
+        "start0": 207,
+        "end0": 394,
+        "sequence": "FKGDEVPIVTGSALYALEDKDPEMGKQAVLKLLETVDSYIPTPVRDLDKPFLLPIEAVHSIPGRGTVVTGRLDRGTLKKGMDCEIMGHNKFMKSTVTGIETYHKILEEAQAGDQLGALIRGVKRDDVRRGMVLCKPGTVQQHDRFEAQVYVLKKEEGGKDKPILKYYQPIVYSRTFDCVSRVFFEGR"
+      },
+      "selection_score": 1.0
+    }
+  ],
+  "short_site_recommended": [
+    {
+      "sample_id": "81ba7d2a4b63fe47c45c89248c33e65a50225468",
+      "protein_id": "A0A023EMN4",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 257,
+      "gold_span_0based": [
+        67,
+        73
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          67,
+          73,
+          0.629631757736206
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          67,
+          73,
+          0.6296331286430359
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          67,
+          73,
+          0.699738200550172
+        ],
+        [
+          69,
+          85,
+          0.10549483407784344
+        ],
+        [
+          203,
+          213,
+          1.449775314305784e-07
+        ],
+        [
+          203,
+          250,
+          1.015969096883725e-08
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MGSRHVVLLSTAFLWAITGSNIASVDLKSTRIVGGEEAKDGAAPYQISLQSSFGHNCGGAIIAERWVLTAAHCIVGRKPSELKVLVGTNNLKDGGELFEVDFLVHHSRYNKPSYHNDIALVRLASKLNFSDRIKPIEYSEKYVPDNATITLTGWGRLSAGGTAPNKLQTINLLNVDHARCKELHGGDESVDIGHLCTFTKKGEGACNGDSGGPLTWEGKLVALVNWGIPCGRGYPDAHARISYYHDWIRTNVASNSE",
+      "sequence_window_pm50": {
+        "start0": 17,
+        "end0": 123,
+        "sequence": "TGSNIASVDLKSTRIVGGEEAKDGAAPYQISLQSSFGHNCGGAIIAERWVLTAAHCIVGRKPSELKVLVGTNNLKDGGELFEVDFLVHHSRYNKPSYHNDIALVRL"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "6589171f2b21f7507d7b8a57887b672bb501b4f3",
+      "protein_id": "A0A023EM46",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 274,
+      "gold_span_0based": [
+        63,
+        69
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          63,
+          69,
+          0.6296284198760986
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          63,
+          69,
+          0.6296340227127075
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          63,
+          69,
+          0.7768041517567283
+        ],
+        [
+          64,
+          80,
+          0.24457176341798892
+        ],
+        [
+          203,
+          215,
+          7.194709726692373e-06
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MEVTPIAYLIILLNCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIALVQLNKPLSNNSDFIEYISISNPLEKIPGDPQCIVSGWGITKSEVGQFQLLKSATVRILKHEICQKTLYQKIISKNMVCAGGQEDDACQGDSGGPMACRGKLHGVVSWGEGCATLGKPGVYAYLPELWDFVAAHIYMDTDESEDINRMLPKIKLYG",
+      "sequence_window_pm50": {
+        "start0": 13,
+        "end0": 119,
+        "sequence": "NCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIAL"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "98ec9ec981062911abe2bc2ee86c45a84744ad7e",
+      "protein_id": "A0A023EPF0",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 274,
+      "gold_span_0based": [
+        63,
+        69
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          63,
+          69,
+          0.6296288371086121
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          63,
+          69,
+          0.6296352744102478
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          63,
+          69,
+          0.7765895756110766
+        ],
+        [
+          64,
+          80,
+          0.24423640378575584
+        ],
+        [
+          203,
+          215,
+          8.500030681334145e-06
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MEVTLIAYLIILLNCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIALVQLNKPLSNNSDFIEYISISNPLEKIPGDPQCIVSGWGITKSEVGQFQLLKSATVRILKHEICQKTLYQKIISKNMVCAGGQEDDACQGDSGGPMACRGKLHGVVSWGEGCATLGKPGVYAYLPELWDFVAAHIYMDTDESEDINRMLPKIKLYG",
+      "sequence_window_pm50": {
+        "start0": 13,
+        "end0": 119,
+        "sequence": "NCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIAL"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "d1683d5b859cca55d850e7a0708e38ac781d8ee6",
+      "protein_id": "A0A023ENB6",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 276,
+      "gold_span_0based": [
+        63,
+        69
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          63,
+          69,
+          0.629629373550415
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          63,
+          69,
+          0.6296359300613403
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          63,
+          69,
+          0.7720635498072852
+        ],
+        [
+          64,
+          80,
+          0.2437886573928214
+        ],
+        [
+          203,
+          215,
+          6.724150282102679e-06
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MEVTPIAYLIILLNCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIALVQLNKPLSNNSDFIEYISISNPLEKIPGDPQCIVSGWGITKSEVGQFQLLKSATVRIVKHEICQKTLYQKIISKNMVCAGGQEDDACQGDSGGPMACRGKLHGVVSWGEGCATLGKPGVYAYLPELWDFVAAHIYMDTDESEDINRMLPKIKLYGKK",
+      "sequence_window_pm50": {
+        "start0": 13,
+        "end0": 119,
+        "sequence": "NCCKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIILHPLYKRIVDVPLDYDIAL"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "5e11912788d744225645a51a58ebc5142364b970",
+      "protein_id": "A0A023EPH0",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 276,
+      "gold_span_0based": [
+        63,
+        69
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          63,
+          69,
+          0.6296309232711792
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          63,
+          69,
+          0.6296343207359314
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          63,
+          69,
+          0.7723575297370644
+        ],
+        [
+          64,
+          80,
+          0.2420254445079184
+        ],
+        [
+          203,
+          215,
+          6.733211432113765e-06
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MEVTPIAYLIILLNFHKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIIFHPLYKRIVDVPLDYDIALVQLNKPLSNNSDFIEYISISNPLEKIPGDPQCIVSGWGITKSEVGQFQLLKSATVKIVKHEICQKTLYQKIISKNMVCAGGQEDDACQGDSGGPMACRGKLHGVVSWGEGCATLGKPGVYAYLPELWDFVAAHIYMDTDESEDINRMLPKIKLYGKK",
+      "sequence_window_pm50": {
+        "start0": 13,
+        "end0": 119,
+        "sequence": "NFHKWATATIDERIVGGYFDRIENVPYTVSLNTKLFGHFCGGSLVANVWVVTAAHCLWGKKPSDIFVRAGSTYKNRGGEIRKAKKIIFHPLYKRIVDVPLDYDIAL"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "bd4a8946dd5c8efd60abc51288b09c34ecd3c74d",
+      "protein_id": "A0A034WDQ0",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 282,
+      "gold_span_0based": [
+        78,
+        84
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          78,
+          84,
+          0.6295738220214844
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          78,
+          84,
+          0.6289887428283691
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          78,
+          84,
+          0.4801224055203548
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MKCILLGLLLIGSVIAKPDISLYEDGVAAAKEFQPEARIIGGEVASQSLATSYLVSLSASSIAYAHVCAGAIIAKEWVLTAAHCLKELENTAGNVIGLPVYAGLKDRSNVENAQVRNIDFAFSHKLFNVSDESSPDIALLHFTPGFNFSVDVSSVLLPYRNESYTNQTVVTYGWGLTKPTETTYVKELQVARSEVLPKDQCLEQLPEDAPLGVDQICAKTSACLGDGGSPLVYETKGGSELVGITSWGYLPCAVNNRPTVYTEISQYIKWIADVQWAYYILN",
+      "sequence_window_pm50": {
+        "start0": 28,
+        "end0": 134,
+        "sequence": "AAKEFQPEARIIGGEVASQSLATSYLVSLSASSIAYAHVCAGAIIAKEWVLTAAHCLKELENTAGNVIGLPVYAGLKDRSNVENAQVRNIDFAFSHKLFNVSDESS"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "62a8243cdb91247a30457e2b84640ce907dd9df5",
+      "protein_id": "A0A023ENX9",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 297,
+      "gold_span_0based": [
+        112,
+        118
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          112,
+          118,
+          0.6296374201774597
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          112,
+          118,
+          0.6296111345291138
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          112,
+          118,
+          0.7652594837408913
+        ],
+        [
+          114,
+          129,
+          0.13819750133879438
+        ],
+        [
+          111,
+          255,
+          0.010503129046120118
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MCNLSRLPIGKLFTIMIHTVCLALFLASSLVDGSRQLTVQEVLDRVHRLPPALENVVARVTNEVNFRKAEITSKRLIVGGEETTIEAYPYQVAILYSNVQFCGGSIISDLWVLTAAHCLDWKPKNADISIRSGSSSRSTGGTIHAVYYYHIHEQYDPNDYPRDVATVRVKTPFSAVTTKTVPLTSREWSTGYVTITGWGKDSAGKTPDILTMVAIPVVSRTACNTSWDGLITDDMICAGDIGSDSCDGDSGGPAVQDGIQYGIVSWGGTICGTGLPGVYTNIAHPAIRDFIKRTTMM",
+      "sequence_window_pm50": {
+        "start0": 62,
+        "end0": 168,
+        "sequence": "EVNFRKAEITSKRLIVGGEETTIEAYPYQVAILYSNVQFCGGSIISDLWVLTAAHCLDWKPKNADISIRSGSSSRSTGGTIHAVYYYHIHEQYDPNDYPRDVATVR"
+      },
+      "selection_score": 0.87
+    },
+    {
+      "sample_id": "97d64a1f73085cfe0cce62770083556702c4f7e4",
+      "protein_id": "A0A034WC59",
+      "interpro_id": "IPR018114",
+      "function_text": "Serine proteases, trypsin family, histidine active site",
+      "entry_type": "Active_site",
+      "kind": "site",
+      "site_type": "active_site",
+      "sequence_length": 352,
+      "gold_span_0based": [
+        145,
+        151
+      ],
+      "gold_length": 6,
+      "direct_only_topk_spans": [
+        [
+          145,
+          151,
+          0.6296192407608032
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          145,
+          151,
+          0.6296082735061646
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          145,
+          151,
+          0.6967831499868637
+        ],
+        [
+          147,
+          163,
+          0.10751956120854977
+        ],
+        [
+          144,
+          301,
+          0.017286316177720196
+        ],
+        [
+          288,
+          301,
+          6.4520799926937825e-06
+        ]
+      ],
+      "direct_only_iou_at_1": 1.0,
+      "proloc_direct_iou_at_1": 1.0,
+      "proloc_direct_best_iou_at_10": 1.0,
+      "proloc_af_iou_at_1": 1.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MSNEGNLHVVVFILLSIVGGQSNAVDCNNARGECKELQYCPSLYISKIDTSSILFCDKLRGIVCCPRTEFAFELQGQDTDADTFAEKACSEYAKFAPSSCSEPLIYGGVKAKPKEFPSIALLGSKDNTGQIDWYCGGTLISRRFVVTAAHCFRIASSLNVVRLGELDYSTTNDATQTQDFNVLHAVLHPSYNLDRYNDIALIELDRDAILNEYVIPACLPSKTARYKNFIAVGWGKTERGISSPHLLKVALDLFTGDQCTTSVPVEENLEMGLKEHTQICAGSYQHGIDTCNGDSGGPLYVQHKKYPCMLQVAAITSFGYVQCGTAGIPSINTKANLYLDWIENVVWNVSPL",
+      "sequence_window_pm50": {
+        "start0": 95,
+        "end0": 201,
+        "sequence": "APSSCSEPLIYGGVKAKPKEFPSIALLGSKDNTGQIDWYCGGTLISRRFVVTAAHCFRIASSLNVVRLGELDYSTTNDATQTQDFNVLHAVLHPSYNLDRYNDIAL"
+      },
+      "selection_score": 0.87
+    }
+  ],
+  "visible_multi_site_recommended": [
+    {
+      "sample_id": "b4ec6f90cbd0a4f9b82171aaa5d6d9a0cbf681cf",
+      "protein_id": "A0A087XE34",
+      "interpro_id": "IPR013032",
+      "function_text": "EGF-like, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 918,
+      "gold_span_0based": [
+        95,
+        117
+      ],
+      "gold_length": 22,
+      "direct_only_topk_spans": [
+        [
+          830,
+          844,
+          0.6007078289985657
+        ],
+        [
+          319,
+          322,
+          0.5412999987602234
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          831,
+          844,
+          0.6347584128379822
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          828,
+          851,
+          0.11272587993430871
+        ],
+        [
+          14,
+          34,
+          0.03722747315853381
+        ],
+        [
+          134,
+          157,
+          0.03387079701797724
+        ],
+        [
+          95,
+          117,
+          0.025345779449423622
+        ],
+        [
+          353,
+          371,
+          0.02310832434135568
+        ],
+        [
+          317,
+          338,
+          0.01772394577632508
+        ],
+        [
+          829,
+          835,
+          0.016872895744246302
+        ],
+        [
+          289,
+          310,
+          0.016696056216567556
+        ],
+        [
+          837,
+          842,
+          0.01609882631720444
+        ],
+        [
+          25,
+          46,
+          0.015822557623252687
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 1.0,
+      "full_sequence": "MNSTDPHNQTVECLCQNGGVCVGINGTCECPPGYTGAYCQLGITQTLCSNSRTCPDGSPCLEYGGAYLCTCHTGVEPDHMDFYPVQPQSVCDSSPCLNGGYCYERDGGYTCECRYGYSGKHCEKVRLNTCASSPCRNGGSCKEEGGSYRCVCPYRFTGKHCEVGKPDPCSSTPCQNGGTCFHYLGKYKCECTDEYSGKDCQISRSSLHPSAELGCGPPPHVKHAEVQFSSTTPGSVAAYVCHSGFTSVPRATQSICGTQGEWTQPPVCKEINECLSQPCLNGGSCQNKIGSYKCVCKDGFGGKRCQIDANECLSEPCMNKGTCEDQPGSYLCHCPQGFKGQNCEIEQDGCESSPCLNGGVCRGYRQYYVCTCKDGFFGERCQMLEDPCVLKPCGTRGSCWSDRRGNYNCVCKVGLTGKDCEKDLLPPSGLHVLRVEENEVELRWDQPDHSHRVLSMFAVTYAPLGNSTPKTDYLDKQRSTHVLQDLVPGMLYNISTVSIKLKAYGNDTSQPATALIRTRPQRVEKLQLVNVSSSQVWLSWLVQDAHHAAVSRVHVSLMPSDGTEPLTVVLNSSVTEHTFSSLQAAHMYTVDVLTQSGIRPDEFPSTSHSAGPLQFWTRPYPPQNLSLSHVTPNSALITWSRHVRHVPDGFVINVTRGLNTRSRFLPNGKLGSYTLRELTPGHHYYVALMSVKNTGQEQIHSIPQHLSFTTLPTQVRPGRRERPTVTGLGIQTGRVFPTSHPQDLGGSTEIKNSEELFRYTELVDRRGKITARFSHLTPKVIRHRTRPPPIRLEKMEETTNKISLALEIEEKALRTQPESPQDCRSLICQNGGTCVNERGSIVCSCATGFKGRQCELLCQRVPHPCTRLYSETKSIPVWDGGVCHYQYKRTYKVQQDVCYREICEPVKSQTRRASRQQQ",
+      "sequence_window_pm50": {
+        "start0": 45,
+        "end0": 167,
+        "sequence": "TLCSNSRTCPDGSPCLEYGGAYLCTCHTGVEPDHMDFYPVQPQSVCDSSPCLNGGYCYERDGGYTCECRYGYSGKHCEKVRLNTCASSPCRNGGSCKEEGGSYRCVCPYRFTGKHCEVGKPD"
+      },
+      "group_key": [
+        "A0A087XE34",
+        "IPR013032",
+        "EGF-like, conserved site"
+      ],
+      "group_sample_ids": [
+        "b4ec6f90cbd0a4f9b82171aaa5d6d9a0cbf681cf",
+        "19ff77d0450e96fca2144aea4c9e02d865af8000"
+      ],
+      "all_gold_spans_0based": [
+        [
+          95,
+          117
+        ],
+        [
+          316,
+          338
+        ]
+      ],
+      "span_gap": 199,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.06818181818181818,
+        "best_per_gt": [
+          0.0,
+          0.13636363636363635
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9772727272727273,
+        "best_per_gt": [
+          1.0,
+          0.9545454545454546
+        ]
+      },
+      "selection_score": 1.5772727272727274
+    },
+    {
+      "sample_id": "d606766e76aa16f0e08d160ec7e895b71617e5ad",
+      "protein_id": "A0A060Y1C3",
+      "interpro_id": "IPR023415",
+      "function_text": "Low-density lipoprotein (LDL) receptor class A, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 530,
+      "gold_span_0based": [
+        150,
+        173
+      ],
+      "gold_length": 23,
+      "direct_only_topk_spans": [
+        [
+          274,
+          281,
+          0.5951154828071594
+        ],
+        [
+          431,
+          436,
+          0.5426691174507141
+        ],
+        [
+          355,
+          359,
+          0.5405673384666443
+        ],
+        [
+          232,
+          235,
+          0.525133490562439
+        ],
+        [
+          319,
+          325,
+          0.5135068893432617
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          432,
+          436,
+          0.5493371486663818
+        ],
+        [
+          365,
+          368,
+          0.5375732183456421
+        ],
+        [
+          318,
+          320,
+          0.52222740650177
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          311,
+          335,
+          0.14082978228522958
+        ],
+        [
+          430,
+          452,
+          0.0938460572353188
+        ],
+        [
+          189,
+          209,
+          0.07175289323800227
+        ],
+        [
+          228,
+          250,
+          0.07144983084683343
+        ],
+        [
+          62,
+          82,
+          0.06809096815378002
+        ],
+        [
+          430,
+          434,
+          0.035560020418971466
+        ],
+        [
+          150,
+          171,
+          0.034187795752048
+        ],
+        [
+          228,
+          371,
+          0.019116659905271966
+        ],
+        [
+          150,
+          291,
+          0.012105853862486872
+        ],
+        [
+          62,
+          212,
+          0.007145280536815018
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.9130434782608695,
+      "full_sequence": "MGESVSCIAMFVDCKDGSDEQDCGESPVPLTTAYLAPTTTIPDILXYVRLPGEFRCKDRRKCIERSLVCDGRAHCHDGSDEIGCPTIAAPTPQTAPLKCLMGSRLCKDGRECVLHSHVCDGEVDCKDGSDEQDCELLCKAGQFQCAHGKKCIDQQQVCDGKAQCQDRSDEMDCFKPTKSCSHRCDNNGRCIPETFICDGERDCVDGSDEEDCVAILCGQQQYQCSNGQCVSEALRCDGHADCGDHSDEVGCAKPPHCPPELRCPNSHECLVEEWLCDGEQDCQDGSDEMNCKVSPVKCGEFQWSCVSKTQCIPATCRCDGQKDCEDHSDEAGCDQLKCSNQLYQCGSGECVDHSLLCDQIINCPDGSDEGHGCSTNNCSSPGTPQCDQHCVSTPYGPRCICAAGFRLQANGLSCVDVDECNEVLPPVCSHTCLNTRSSFLCRCHHGYLLEPNGHSCKTKDEAHLLASVQNELLVLGLHSSSLSLLSTSQTPVFCVDYDWRDQRVYWVSLEEESIKWTSINTKDTGTLVKG",
+      "sequence_window_pm50": {
+        "start0": 100,
+        "end0": 223,
+        "sequence": "MGSRLCKDGRECVLHSHVCDGEVDCKDGSDEQDCELLCKAGQFQCAHGKKCIDQQQVCDGKAQCQDRSDEMDCFKPTKSCSHRCDNNGRCIPETFICDGERDCVDGSDEEDCVAILCGQQQYQ"
+      },
+      "group_key": [
+        "A0A060Y1C3",
+        "IPR023415",
+        "Low-density lipoprotein (LDL) receptor class A, conserved site"
+      ],
+      "group_sample_ids": [
+        "d606766e76aa16f0e08d160ec7e895b71617e5ad",
+        "c1ea6acf3a26a3c3e30dfaa668b079a09ba4ddac"
+      ],
+      "all_gold_spans_0based": [
+        [
+          150,
+          173
+        ],
+        [
+          228,
+          251
+        ]
+      ],
+      "span_gap": 55,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.06521739130434782,
+        "best_per_gt": [
+          0.0,
+          0.13043478260869565
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9347826086956521,
+        "best_per_gt": [
+          0.9130434782608695,
+          0.9565217391304348
+        ]
+      },
+      "selection_score": 1.5347826086956522
+    },
+    {
+      "sample_id": "c798be5d84392d3c0012340bd6ec0fb0f7eda815",
+      "protein_id": "A0A023EP98",
+      "interpro_id": "IPR023415",
+      "function_text": "Low-density lipoprotein (LDL) receptor class A, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 310,
+      "gold_span_0based": [
+        283,
+        306
+      ],
+      "gold_length": 23,
+      "direct_only_topk_spans": [
+        [
+          23,
+          24,
+          0.46100908517837524
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          121,
+          122,
+          0.46111631393432617
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          148,
+          172,
+          0.05496420935487656
+        ],
+        [
+          106,
+          126,
+          0.04806502336573448
+        ],
+        [
+          19,
+          45,
+          0.03143228558901301
+        ],
+        [
+          284,
+          307,
+          0.030231228917010355
+        ],
+        [
+          242,
+          262,
+          0.02507265299982464
+        ],
+        [
+          118,
+          143,
+          0.0240716659269955
+        ],
+        [
+          202,
+          219,
+          0.020151136780549805
+        ],
+        [
+          71,
+          88,
+          0.0197888677756497
+        ],
+        [
+          160,
+          190,
+          0.01745870764675317
+        ],
+        [
+          163,
+          167,
+          0.011283205875815779
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.9166666666666666,
+      "full_sequence": "ENCSYPPCVDGEFTCLNGRCIPQSQVCNGVNDCKDNATSDETHERCPKNTTCPANHLKCDKTNICVEPYWLCDGDNDCGDNSDEDPLHCAQRTCPQNSFRCPNHRCIPATWYCDGDDDCGDGADEPPEYCKSEGRTCFGDLFTCDNGNCIPRIYICDGDNDCLDNSDEDNRHQCNDRKCDEETEFTCNENKNWARAQCIPKKWICDGDPDCVDGADENTTLHNCPTPQPCSDDQFTCTNGRCINQGWVCDHDNDCGDGSDEGKNCNSQYKTCSTQEFTCQNFKCIRNQYRCDGEDDCGDHSDEVDCKKES",
+      "sequence_window_pm50": {
+        "start0": 233,
+        "end0": 310,
+        "sequence": "QFTCTNGRCINQGWVCDHDNDCGDGSDEGKNCNSQYKTCSTQEFTCQNFKCIRNQYRCDGEDDCGDHSDEVDCKKES"
+      },
+      "group_key": [
+        "A0A023EP98",
+        "IPR023415",
+        "Low-density lipoprotein (LDL) receptor class A, conserved site"
+      ],
+      "group_sample_ids": [
+        "c798be5d84392d3c0012340bd6ec0fb0f7eda815",
+        "35b8f0c245159964ff579e85fc697be55bc5a68d"
+      ],
+      "all_gold_spans_0based": [
+        [
+          148,
+          174
+        ],
+        [
+          283,
+          306
+        ]
+      ],
+      "span_gap": 109,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9198717948717949,
+        "best_per_gt": [
+          0.9230769230769231,
+          0.9166666666666666
+        ]
+      },
+      "selection_score": 1.519871794871795
+    },
+    {
+      "sample_id": "2683ad3eb6870a8d55822dcb3018346358e734e3",
+      "protein_id": "A0A061I6P5",
+      "interpro_id": "IPR013032",
+      "function_text": "EGF-like, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 1022,
+      "gold_span_0based": [
+        272,
+        295
+      ],
+      "gold_length": 23,
+      "direct_only_topk_spans": [
+        [
+          405,
+          412,
+          0.55625319480896
+        ],
+        [
+          319,
+          325,
+          0.537124752998352
+        ],
+        [
+          606,
+          609,
+          0.5101327300071716
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          535,
+          538,
+          0.5288945436477661
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          532,
+          554,
+          0.07599127835897157
+        ],
+        [
+          592,
+          615,
+          0.07013709108605992
+        ],
+        [
+          312,
+          334,
+          0.035728571508799156
+        ],
+        [
+          273,
+          295,
+          0.03496652975009962
+        ],
+        [
+          392,
+          412,
+          0.03359679048977782
+        ],
+        [
+          491,
+          508,
+          0.03289906190026626
+        ],
+        [
+          533,
+          539,
+          0.023793524235659655
+        ],
+        [
+          503,
+          523,
+          0.01867285185877987
+        ],
+        [
+          350,
+          372,
+          0.018081886787625345
+        ],
+        [
+          494,
+          497,
+          0.012606698642650191
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.9565217391304348,
+      "full_sequence": "MGQLLGGDRDGVQKSWDFMKTHDRSGVGLTGSKQTMFYAEVTDAQRGGPGGGLAEEGELIEVIHLNLDDAQAFADNPNIPKTLGVIFAISWFFSQRSFTLIVEAWDWDNDTTPDEELLIERVSHAGMINPEDRWKSLHFSGHVAHLELQIRVRCDENYYSPTCNKFCRPRNDFFGHYTCDQYGNKACMDGWMGKECKEAVCKQGCNLLHGGCTVPGECRCSYGWQGKFCDECVPYPGCVHGSCVEPWHCDCETNWGGLLCDKDLNYCGSHHPCVNGGTCINAEPDQYLCACPDGYLGKNCERAEHACASNPCANGGSCHEVPSGFECHCPSGWSGPTCALDIDECASNPCAAGGTCVDQVDGFECICPEQWVGATCQLGRHCELEYDKCASSPCRRGGVCEDLVDGFRCHCPRGLSGLLCEVDVDLCEPSPCLNGAHCYNLEDDYYCACPEDFGGKNCSVPRETCPGGACRVIDGCGFEAGSRTHGVAPSGICGPHGHCVSLPGGNFSCVCDSGFTGTYCHENIDDCMGQPCRNGGTCIDEVDSFRCFCPSGWEGELCDISDGDSFSCICRDGWEGRTCTHNTNDCNPLPCYNGGICVDGVNWFRCECAPGFAGPDCRINIDECQSSPCAYGATCVDEINGYRCNCPPGRSGPRCQEVVIFRRPCWSRGMSFPHGSSWIEDCNSCRCLDGRRDCSKVWCGWKPCLLSGQPNALSAQCPPGQQCQEKALGQCLQPPCENWGECAAEEPLPPSTPCLPRTTHLDNNCARLTLRFNRDQVPQGTTVGAICSGIRALPATRAVAHDRLLLLLCDRASSGASAVEVAVSFSPARDLTDSSLIQSTAHAIVAAITQRGNSSLLLAVTEVKVETVVMGGSSTGLLVPVLCSVFSVLWLVCVVICVWWTRKRRKERERSRLPRDESANNQWAPLNPIRNPIERPGSSGLGTGGHKDVLYQCKNFTPPPRRAGEALPGPAGHGAVGEDEEDEELGREDGDSPEAEKFLSHKFTKDPSCSLGRPACWAPGPKVDNRAVKSTKDVRCAGRE",
+      "sequence_window_pm50": {
+        "start0": 222,
+        "end0": 345,
+        "sequence": "GWQGKFCDECVPYPGCVHGSCVEPWHCDCETNWGGLLCDKDLNYCGSHHPCVNGGTCINAEPDQYLCACPDGYLGKNCERAEHACASNPCANGGSCHEVPSGFECHCPSGWSGPTCALDIDEC"
+      },
+      "group_key": [
+        "A0A061I6P5",
+        "IPR013032",
+        "EGF-like, conserved site"
+      ],
+      "group_sample_ids": [
+        "2683ad3eb6870a8d55822dcb3018346358e734e3",
+        "ccd0978210f06e3ed163739cc77a43157c1e709a"
+      ],
+      "all_gold_spans_0based": [
+        [
+          272,
+          295
+        ],
+        [
+          393,
+          414
+        ]
+      ],
+      "span_gap": 98,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.16666666666666666,
+        "best_per_gt": [
+          0.0,
+          0.3333333333333333
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9100790513833992,
+        "best_per_gt": [
+          0.9565217391304348,
+          0.8636363636363636
+        ]
+      },
+      "selection_score": 1.5100790513833993
+    },
+    {
+      "sample_id": "8bc834466286c375c237b356ca5e2a4cf0be76aa",
+      "protein_id": "A0A060WJ38",
+      "interpro_id": "IPR013032",
+      "function_text": "EGF-like, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 327,
+      "gold_span_0based": [
+        202,
+        223
+      ],
+      "gold_length": 21,
+      "direct_only_topk_spans": [
+        [
+          25,
+          27,
+          0.517320454120636
+        ],
+        [
+          216,
+          221,
+          0.5162975192070007
+        ],
+        [
+          208,
+          213,
+          0.5109460949897766
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          130,
+          135,
+          0.553260326385498
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          118,
+          139,
+          0.09624476850291552
+        ],
+        [
+          242,
+          267,
+          0.056010475594364895
+        ],
+        [
+          203,
+          227,
+          0.0447838247461827
+        ],
+        [
+          22,
+          44,
+          0.02851078235276372
+        ],
+        [
+          128,
+          134,
+          0.02540403727867242
+        ],
+        [
+          85,
+          104,
+          0.023580685074633956
+        ],
+        [
+          251,
+          257,
+          0.019038476890930054
+        ],
+        [
+          98,
+          117,
+          0.01772986565007406
+        ],
+        [
+          203,
+          210,
+          0.015498637034846729
+        ],
+        [
+          165,
+          188,
+          0.013662922229959573
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.8,
+      "full_sequence": "MFSGELCEVPGWSPSDPCEPTPCENEAPCHALTGDFYCACPDGYEGKTCAHLRDHCRTTPCQVIDSCTIVVATNDSAGGFRHISSNVCGPRGRCISQPRGNFTCSCDSGFSGTYCHENVNDCVSSPCRNGGTCIDGVNSFQCFCPDGWEGRLCDLNVNECNRNPCKNGGFCVDLVNDFYCECTNNWKGKTCHSRESQCDANTCSNGGTCYDHGDAFRCACPPGRGGSTCNTAKNSMCVSSPCSNGGTCVGGGDSFTCICKEGWEGPTCAQSKSQFTSHRCYQCIPLLPPVSHRGYVFTYLKGNDWYKKYGGNSPPRPHHQSNAFRFV",
+      "sequence_window_pm50": {
+        "start0": 152,
+        "end0": 273,
+        "sequence": "CDLNVNECNRNPCKNGGFCVDLVNDFYCECTNNWKGKTCHSRESQCDANTCSNGGTCYDHGDAFRCACPPGRGGSTCNTAKNSMCVSSPCSNGGTCVGGGDSFTCICKEGWEGPTCAQSKS"
+      },
+      "group_key": [
+        "A0A060WJ38",
+        "IPR013032",
+        "EGF-like, conserved site"
+      ],
+      "group_sample_ids": [
+        "8bc834466286c375c237b356ca5e2a4cf0be76aa",
+        "af85912c78008f8f2512615722c82f5763de7633"
+      ],
+      "all_gold_spans_0based": [
+        [
+          22,
+          44
+        ],
+        [
+          202,
+          223
+        ]
+      ],
+      "span_gap": 158,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.16450216450216448,
+        "best_per_gt": [
+          0.09090909090909091,
+          0.23809523809523808
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9,
+        "best_per_gt": [
+          1.0,
+          0.8
+        ]
+      },
+      "selection_score": 1.5
+    },
+    {
+      "sample_id": "09c5654dd9a8a8ffd282088610f6a3ebd0ee0db9",
+      "protein_id": "A0A016VI75",
+      "interpro_id": "IPR018247",
+      "function_text": "EF-Hand 1, calcium-binding site",
+      "entry_type": "Binding_site",
+      "kind": "site",
+      "site_type": "binding_site",
+      "sequence_length": 1022,
+      "gold_span_0based": [
+        228,
+        241
+      ],
+      "gold_length": 13,
+      "direct_only_topk_spans": [
+        [
+          59,
+          63,
+          0.5660862922668457
+        ],
+        [
+          230,
+          234,
+          0.5461658239364624
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          65,
+          66,
+          0.36032700538635254
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          57,
+          71,
+          0.07444508552195161
+        ],
+        [
+          228,
+          242,
+          0.05322301844481103
+        ],
+        [
+          66,
+          69,
+          0.03040061156355481
+        ],
+        [
+          66,
+          82,
+          0.02241394420384446
+        ],
+        [
+          31,
+          69,
+          0.0041404967896389545
+        ],
+        [
+          793,
+          811,
+          0.0024490226141631044
+        ],
+        [
+          390,
+          411,
+          0.002157313303677938
+        ],
+        [
+          390,
+          395,
+          0.0019407514829529525
+        ],
+        [
+          202,
+          240,
+          0.001801424395274443
+        ],
+        [
+          794,
+          799,
+          0.00127862429143146
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.9285714285714286,
+      "full_sequence": "MNAANPWEVSVAEHQANCAQFASLYPQNGRIDGNTARHVLMKSNLPPQLLAQIWALADTNHDGMLDVREFSIAMRLTRNCLAGLPLPPTLPPSLMQVPAGSGPPQVMPHINTMAQPNAMFTPDASKIPYGASPMQPAPPTFPVYHTAPAGMMGRRPSQPQNGGSTPNLAQGKQCANWTIPHQAKLRYSQQFNQHDKQRVGFLTGQAGRSALGMSGLPTTALAHIWTLSDVNKDGKLTVDEFCIAMHLIDMSKAGYALPDQTPPELVQMCGLSRSANNSPQLEPGAPPAQKSPALKTFEDKRMDNFARGQAELERRRQVLMEEENRRRAEVEKREREEAERKERERLEKERQREMERQAELERLRQLEEARIEQEMKRQAEREAARKEAERQRQIEAEKMRLKEMQAQKQREAELTAQRQQRQKTLTFQLQALSEKAVDTDSNVTKARDRIAEITHEIEGMRDQRDEKMRRIAELQANNQQLSVQAQELAHQLLQLQSANKETVARKTELEELRKRRDAAKVIVAEAAAQLEATRARTAAQIAEAEKKTEEYDTARAELVKARDDYRKVLNKLADLQTQARTKLSEKDAENARLAAEAKAKEDAEREQESKRRAAKEAAHNVQAQAFGEVFSAQTVQATASAPTQAVQNSVPVVKQDSVSGNALPLASAGGTTKYRALFEFAARSEDELSFQPGDVILVFESHAAEPGWKAGQIRDKVGWFPEAFAEPIAPVNTAVSQPIQNMPPNVTPSPSLDRIPEEAVVKSVSTPKEAAPPEAATVICKCVAQFPWKARNEGDLSFSKGDPIDIIEQQEMKWRGRKADGSIGWFPKSYVRIVNQGTAPSSQPSSVTQSLDQTTPVAGSPTTGSATPTGKNATGSGSNSRQMSQSGSSQQVNIPQSQSKHSVGSQSSKAAESHQAPAVEWYVAMFDFEAVEPTDLSLKVGDRIMVLERKDDWWRGRCNGREGIFPANYVQKCESEPTLPRINSPTGATIPILCRARAVADFEATAANQLSLKTGDVVCVREKSSTGWWEGELVRDEHTLAGWFPGDYVTPISAETANQNTAMALFDYEAGQSDELSFKAGDVIVIVDKKDADWWAGHKVDTPNVRGLFPANYVQMR",
+      "sequence_window_pm50": {
+        "start0": 178,
+        "end0": 291,
+        "sequence": "IPHQAKLRYSQQFNQHDKQRVGFLTGQAGRSALGMSGLPTTALAHIWTLSDVNKDGKLTVDEFCIAMHLIDMSKAGYALPDQTPPELVQMCGLSRSANNSPQLEPGAPPAQKS"
+      },
+      "group_key": [
+        "A0A016VI75",
+        "IPR018247",
+        "EF-Hand 1, calcium-binding site"
+      ],
+      "group_sample_ids": [
+        "09c5654dd9a8a8ffd282088610f6a3ebd0ee0db9",
+        "1dd97fb1ba18eed23125e814b17dbda4db5dfb95"
+      ],
+      "all_gold_spans_0based": [
+        [
+          57,
+          70
+        ],
+        [
+          228,
+          241
+        ]
+      ],
+      "span_gap": 158,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.3076923076923077,
+        "best_per_gt": [
+          0.3076923076923077,
+          0.3076923076923077
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.038461538461538464,
+        "best_per_gt": [
+          0.07692307692307693,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9285714285714286,
+        "best_per_gt": [
+          0.9285714285714286,
+          0.9285714285714286
+        ]
+      },
+      "selection_score": 1.4901098901098901
+    },
+    {
+      "sample_id": "852e5bf273511d23d09aca2cd922485d816950b1",
+      "protein_id": "A0A034VH66",
+      "interpro_id": "IPR018097",
+      "function_text": "EGF-like calcium-binding, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 439,
+      "gold_span_0based": [
+        178,
+        203
+      ],
+      "gold_length": 25,
+      "direct_only_topk_spans": [
+        [
+          183,
+          203,
+          0.6965988278388977
+        ],
+        [
+          308,
+          316,
+          0.6391774415969849
+        ],
+        [
+          403,
+          410,
+          0.6077831983566284
+        ],
+        [
+          146,
+          163,
+          0.5539076328277588
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          199,
+          200,
+          0.477294921875
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          149,
+          165,
+          0.04363753328109121
+        ],
+        [
+          324,
+          344,
+          0.037590305226196774
+        ],
+        [
+          180,
+          202,
+          0.036031812798465346
+        ],
+        [
+          308,
+          331,
+          0.034763321431487526
+        ],
+        [
+          196,
+          216,
+          0.03452340887738492
+        ],
+        [
+          394,
+          413,
+          0.03379467872188324
+        ],
+        [
+          196,
+          202,
+          0.030208016609346352
+        ],
+        [
+          404,
+          425,
+          0.029922977512415905
+        ],
+        [
+          235,
+          255,
+          0.020034865008591307
+        ],
+        [
+          324,
+          330,
+          0.019017042694617476
+        ]
+      ],
+      "direct_only_iou_at_1": 0.8,
+      "proloc_direct_iou_at_1": 0.04,
+      "proloc_direct_best_iou_at_10": 0.04,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.88,
+      "full_sequence": "HNNKVIKTNWIFTVLFPTERCTHYTTTTTTNSNNHHNNHHLNNGAGTLADAISSATSSAALIAAISAASSSTAATAAAKAALQSQAASAANATVIRAAAAAQSATQAGTVGPCINAQQCVNLPGSFSCVCLEGWGGPTCAQNLDDCVGQCKNGATCIDLVNDYHCACATGFTGRDCETDIDECANSPCRNGGECVDLIGKFKCICPLGYSGSLCEEAKDHCTPSPCLQGRCLNTPGSYYCHCPPDRAGKHCEQIRPLCSQPPCNEGCFANATMNALPCSGHGTCEIGDVGTFCKCHVGYTGTFCEHNLNECSPNPCRNGGICLDGDGDFTCECISGWTGKRCSERANECYGGQCQNGGTCLPSSTEKGLQSHCRCTPGWHGVFCDEPIDQCSGQPCHNGGTCESGTGWFRCLCAQGFSGPDCRINVNECSPQPCLGGAT",
+      "sequence_window_pm50": {
+        "start0": 128,
+        "end0": 253,
+        "sequence": "VCLEGWGGPTCAQNLDDCVGQCKNGATCIDLVNDYHCACATGFTGRDCETDIDECANSPCRNGGECVDLIGKFKCICPLGYSGSLCEEAKDHCTPSPCLQGRCLNTPGSYYCHCPPDRAGKHCEQ"
+      },
+      "group_key": [
+        "A0A034VH66",
+        "IPR018097",
+        "EGF-like calcium-binding, conserved site"
+      ],
+      "group_sample_ids": [
+        "852e5bf273511d23d09aca2cd922485d816950b1",
+        "d9ce78816c9afa2a71608eefed305051c6c1ab2e"
+      ],
+      "all_gold_spans_0based": [
+        [
+          178,
+          203
+        ],
+        [
+          306,
+          331
+        ]
+      ],
+      "span_gap": 103,
+      "direct_only_group_metrics": {
+        "recall50": 0.5,
+        "recall70": 0.5,
+        "all50": 0.0,
+        "mean_iou": 0.56,
+        "best_per_gt": [
+          0.8,
+          0.32
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.02,
+        "best_per_gt": [
+          0.04,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.9,
+        "best_per_gt": [
+          0.88,
+          0.92
+        ]
+      },
+      "selection_score": 1.48
+    },
+    {
+      "sample_id": "57a9958cfcaf6a1406c012b81b30dbf3fb95dbf3",
+      "protein_id": "A0A060VUY2",
+      "interpro_id": "IPR018097",
+      "function_text": "EGF-like calcium-binding, conserved site",
+      "entry_type": "Conserved_site",
+      "kind": "site",
+      "site_type": "conserved_site",
+      "sequence_length": 751,
+      "gold_span_0based": [
+        350,
+        375
+      ],
+      "gold_length": 25,
+      "direct_only_topk_spans": [
+        [
+          312,
+          327,
+          0.7004261612892151
+        ],
+        [
+          405,
+          413,
+          0.6142655611038208
+        ],
+        [
+          230,
+          243,
+          0.6098554730415344
+        ],
+        [
+          543,
+          552,
+          0.5866343379020691
+        ],
+        [
+          442,
+          447,
+          0.5799189209938049
+        ],
+        [
+          448,
+          449,
+          0.5118335485458374
+        ]
+      ],
+      "proloc_direct_topk_spans": [
+        [
+          396,
+          417,
+          0.6333377361297607
+        ],
+        [
+          549,
+          556,
+          0.617372989654541
+        ],
+        [
+          241,
+          246,
+          0.5791420340538025
+        ],
+        [
+          268,
+          272,
+          0.5635620355606079
+        ],
+        [
+          575,
+          578,
+          0.5396773815155029
+        ],
+        [
+          329,
+          332,
+          0.5304538607597351
+        ],
+        [
+          592,
+          595,
+          0.5147638320922852
+        ],
+        [
+          283,
+          284,
+          0.5006134510040283
+        ]
+      ],
+      "proloc_af_topk_spans": [
+        [
+          391,
+          413,
+          0.20688329999753563
+        ],
+        [
+          573,
+          598,
+          0.18400480465867552
+        ],
+        [
+          265,
+          291,
+          0.16596117041090697
+        ],
+        [
+          533,
+          555,
+          0.14047543965954645
+        ],
+        [
+          240,
+          262,
+          0.1054890935935826
+        ],
+        [
+          436,
+          464,
+          0.103441196072529
+        ],
+        [
+          225,
+          248,
+          0.09251141293845144
+        ],
+        [
+          410,
+          433,
+          0.0876559086515627
+        ],
+        [
+          352,
+          375,
+          0.05181680491930507
+        ],
+        [
+          240,
+          336,
+          0.03269290702835137
+        ]
+      ],
+      "direct_only_iou_at_1": 0.0,
+      "proloc_direct_iou_at_1": 0.0,
+      "proloc_direct_best_iou_at_10": 0.0,
+      "proloc_af_iou_at_1": 0.0,
+      "proloc_af_best_iou_at_10": 0.92,
+      "full_sequence": "MVNDREFGVSFLEVNITEDLEEGTSTLQAHLDNIPPSVGPLLRALVSVFAPIYWTTVLQTGAARNGYSLTQGLFRQESQLEFDTGESLRVTHVARGLDSEGVLLMDIVINGFVPPTLSTSHLNLQEFDESYVQTGPGQLYSWSSQAHQRAGGPMVLRCNHSIIYEGREERQGPLLQLLKVSQMSGIYSIFTLSLDFQMTASLLLPDGDGETCPKGFVLDTASYCADEDECAAESPCSHSCNNVMGGFSCACPSGFTISPKTNTCQDIDECAQASHMCHYNQQCVNTVGTYRCQAKCGPGFKPSAMGTSFSDVDECQESSLSPCQQQCLNTLGSFRCVCNPGYQLSGHRCLDINECSRNVCPAQQQCRNTEGGYQCFDSCPAGMRMGENGACVDVDECQDGSHMCRYSQMCQNTIGGYGCVCPRGYRSQGVGRPCLDVDECLQTPSPCAHQCRNVPGSFRCLCPPGTVLLGDGRSCAGLERGQAFSNGTRIRERLRPQLVSSLGRPILSRHHGVSRITRQSCPIGYTNRDGTCVDVDECLLRKPCQHECRNTIGSFQCLCPTGYQLLPNGRGCKDIDECAVQGIQCGHNQMCFNTRGGHQCLDTPCPASYQKGGSPGTCYRPCSWDCASGGSPLLLQYKLLTLPLGILANHNVVRLSAFSEAGVLQERTSFTILEQDSEGDPGAGGQLFGIRDEAGRGIIFTLRPLQRPGLVRLRVQAXXHPLSNSRSAQPLFLPIAAELDAMLATPVTRHL",
+      "sequence_window_pm50": {
+        "start0": 300,
+        "end0": 425,
+        "sequence": "KPSAMGTSFSDVDECQESSLSPCQQQCLNTLGSFRCVCNPGYQLSGHRCLDINECSRNVCPAQQQCRNTEGGYQCFDSCPAGMRMGENGACVDVDECQDGSHMCRYSQMCQNTIGGYGCVCPRGY"
+      },
+      "group_key": [
+        "A0A060VUY2",
+        "IPR018097",
+        "EGF-like calcium-binding, conserved site"
+      ],
+      "group_sample_ids": [
+        "57a9958cfcaf6a1406c012b81b30dbf3fb95dbf3",
+        "73ca09b300637ee8d794b4a21d6a784ea6fa4989"
+      ],
+      "all_gold_spans_0based": [
+        [
+          350,
+          375
+        ],
+        [
+          435,
+          460
+        ]
+      ],
+      "span_gap": 60,
+      "direct_only_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.1,
+        "best_per_gt": [
+          0.0,
+          0.2
+        ]
+      },
+      "proloc_direct_group_metrics": {
+        "recall50": 0.0,
+        "recall70": 0.0,
+        "all50": 0.0,
+        "mean_iou": 0.0,
+        "best_per_gt": [
+          0.0,
+          0.0
+        ]
+      },
+      "proloc_af_group_metrics": {
+        "recall50": 1.0,
+        "recall70": 1.0,
+        "all50": 1.0,
+        "mean_iou": 0.8737931034482759,
+        "best_per_gt": [
+          0.92,
+          0.8275862068965517
+        ]
+      },
+      "selection_score": 1.4737931034482759
+    }
+  ]
+}

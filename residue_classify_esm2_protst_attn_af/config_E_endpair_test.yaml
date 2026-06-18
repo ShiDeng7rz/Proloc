@@ -1,0 +1,74 @@
+aux_iou_weight: 0.5
+data:
+  batch_size: 64
+  max_seq_len: 1022
+  max_text_length: 128
+  num_workers: 4
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/train.jsonl.gz
+  use_cache: false
+  val_batch_size: 16
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/valid_5k.jsonl.gz
+freeze_protein_encoder: true
+freeze_text_encoder: true
+head:
+  af_boundary_sigma: 2.0
+  af_decode_method: end_pair
+  af_end_threshold: 0.3
+  af_end_weight: 0.5
+  af_focal_gamma: 2.0
+  af_hidden_dim: 256
+  af_length_weight: 0.1
+  af_max_end_positions_per_start: 8
+  af_max_span_length: 500
+  af_max_start_positions: 64
+  af_min_span_length: 2
+  af_nms_iou: 0.3
+  af_start_threshold: 0.3
+  af_start_weight: 0.5
+  af_sw_window_sizes:
+  - 15
+  - 31
+  - 63
+  - 127
+  - 255
+  af_top_k: 10
+  conv_kernel: 7
+  conv_layers: 2
+  num_attn_heads: 4
+  use_adaln_pre_xattn: false
+  use_adaln_zero: false
+  use_anchor_free: true
+  use_conv: true
+  use_film: true
+  use_xattn: true
+interaction: film
+log_interval: 100
+max_grad_norm: 1.0
+metric_eval:
+  batch_size: 16
+  enabled: true
+  max_samples: 0
+  num_workers: 2
+  smoothing: 9
+  threshold: 0.5
+  top_k: 10
+optimizer:
+  lr: 0.0005
+  weight_decay: 0.01
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_ablation_E_film_af_raw
+proj_dim: 512
+protein_model:
+  class: PretrainESM
+  mask_modeling: false
+  model: ESM-2-650M
+  output_dim: 512
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  readout: mean
+  use_proj: true
+protst_checkpoint: null
+train:
+  freeze_backbone_stage1: false
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_raw_attn/output_raw/ckpt_epoch_8.pth
+  num_epoch: 10
+  save_every: 1
+  save_every_steps: 0

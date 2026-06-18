@@ -1,0 +1,23 @@
+{
+  "k": 3,
+  "kind_counts": {
+    "domain": 109641,
+    "site": 38655
+  },
+  "match_level_counts": {
+    "len_only": 474,
+    "strict_len_freq": 147651,
+    "type_or_subtype": 171
+  },
+  "num_original_rows": 49432,
+  "num_original_rows_with_replacement": 245,
+  "num_skipped_original_rows": 0,
+  "num_train_ids": 1647,
+  "num_wrong_rows": 148296,
+  "output_jsonl_gz": "paper_eval/wrong_query_control/wrong_query_k3.jsonl.gz",
+  "seed": 2026,
+  "skipped_examples_first_20": [],
+  "test_jsonl": "/home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/test.jsonl.gz",
+  "train_jsonl": "/home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/train.jsonl.gz",
+  "valid_jsonl": "/home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/valid_5k.jsonl.gz"
+}

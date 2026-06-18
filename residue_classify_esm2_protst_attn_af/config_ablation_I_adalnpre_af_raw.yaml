@@ -1,0 +1,111 @@
+# Ablation Variant I: AdaLN-pre + AF, no FiLM, no AdaLN-post.
+#
+# Architecture: replace FiLM with AdaLN-pre, add AnchorFreeAuxHead.
+#   - use_film: false
+#   - use_adaln_zero: false        (no post-xattn AdaLN)
+#   - use_adaln_pre_xattn: true    (AdaLN at FiLM's position, pre-xattn)
+#   - use_anchor_free: true        (AF on top)
+#
+# Purpose: tests whether AdaLN-pre still works with AF added.
+# Comparing I vs B → AF effect on AdaLN-pre backbone (analogous to A->E).
+# Comparing I vs C → AdaLN position (pre vs post) when paired with AF.
+#
+# Training: joint (freeze_backbone_stage1: false), warm-start from B's best
+# valid ckpt (B = Variant B baseline, AdaLN-pre + Dense).
+#
+# ⚠ init_checkpoint MUST be replaced with B's best valid ckpt before launching.
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_ablation_I_adalnpre_af_raw/
+
+# ======================== Data ========================
+data:
+  use_cache: false
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit_raw/valid_5k.jsonl.gz
+  max_seq_len: 1022
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+# ======================== Protein Encoder (RAW ESM-2-650M, frozen) ========================
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+proj_dim: 512
+interaction: film
+
+# ======================== Head ========================
+head:
+  use_film: false              # ← off (AdaLN-pre replaces FiLM)
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  # AdaLN-pre at FiLM's position (replaces FiLM)
+  use_adaln_zero: false        # ← no post-xattn AdaLN
+  use_adaln_pre_xattn: true    # ← AdaLN at FiLM position
+
+  use_anchor_free: true
+  af_hidden_dim: 256
+
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+
+  af_decode_method: both
+  af_top_k: 10
+  af_nms_iou: 0.3
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 64
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 2
+  af_max_span_length: 500
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+protst_checkpoint: null
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+aux_iou_weight: 0.5
+
+# ======================== Optimizer ========================
+optimizer:
+  lr: 5.0e-4
+  weight_decay: 0.01
+
+# ======================== Training ========================
+train:
+  # ⚠ REPLACE with Phase 1 B's (Variant B AdaLN-pre baseline) best valid ckpt.
+  # Path: residue_classify_esm2_protst_attn_af_output_live_stage1_rawattn_adaln_pre_raw/
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_live_stage1_rawattn_adaln_pre_raw/ckpt_epoch_PLACEHOLDER.pth
+
+  freeze_backbone_stage1: false   # ← JOINT training
+  num_epoch: 10
+  save_every: 1
+  save_every_steps: 0
+
+# ======================== Metric Eval ========================
+metric_eval:
+  enabled: true
+  max_samples: 0
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100

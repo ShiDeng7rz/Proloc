@@ -1,0 +1,117 @@
+# TexPat-AF Stage 2 — joint fine-tune from Stage 1 best.pt.
+#
+# Use this AFTER Stage 1 (config.yaml) finishes. Stage 2 unfreezes everything
+# and joint-trains backbone + AdaLN + anchor-free heads at lr=1e-4 (Stage 1
+# base / 5) for 5 epochs.
+#
+# Before launching, replace ``train.init_checkpoint`` with the actual Stage 1
+# best checkpoint path (the script picks the latest ckpt_epoch_N.pth in the
+# stage1 output_dir unless --resume is used).
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_stage2/
+
+# Stage 2 still freezes both ProtST encoders, so the cache is reusable.
+# If you ever unfreeze them (set freeze_protein_encoder/freeze_text_encoder
+# to false), set use_cache: false here as well — the cache stores pre-computed
+# frozen-encoder outputs and is incompatible with encoder fine-tuning.
+data:
+  use_cache: true
+  cache_dir: /home/zfs01/liups/tex2pat_feature_cache/protst_official_v2_packed_det
+
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  max_seq_len: 1022
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+proj_dim: 512
+interaction: film
+
+head:
+  use_film: true
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  use_adaln_zero: true
+  use_anchor_free: true
+  af_hidden_dim: 256
+
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+
+  af_decode_method: both
+  af_top_k: 10
+  af_nms_iou: 0.5
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 32
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 5
+  af_max_span_length: 500
+
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+protst_checkpoint: /home/zfs01/liups/ProtST-main/checkpoints/protst_esm2.pth
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+aux_iou_weight: 0.5
+
+# Lower lr for joint fine-tune. With freeze_backbone_stage1=false the
+# optimizer still creates the two groups (default=1e-4 base, adaln=2e-5 = base/5),
+# but now they include the previously-frozen backbone params as well.
+optimizer:
+  lr: 1.0e-4
+  weight_decay: 0.01
+
+train:
+  # ⚠ Replace with the best-performing Stage 1 ckpt before launching.
+  # By convention the last epoch ckpt is at:
+  #   ../residue_classify_esm2_protst_attn_af_output_stage1/ckpt_epoch_10.pth
+  # The "best by valid_af_patch_iou" you'll determine from
+  #   ../residue_classify_esm2_protst_attn_af_output_stage1/eval_results/ckpt_epoch_*.json
+  # Stage 1 best by valid_patch_iou is epoch 8 (0.8181). Epoch 10 is best by
+  # AF metrics; if you want Stage 2 to start from the best AF representation
+  # instead, set this to ckpt_epoch_10.pth.
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_stage1/ckpt_epoch_8.pth
+
+  # Stage 2: unfreeze everything.
+  freeze_backbone_stage1: false
+
+  num_epoch: 5
+  save_every: 1
+  save_every_steps: 0
+
+metric_eval:
+  enabled: true
+  # Align with the ProtST baseline's valid_5k metric (same 4999 sample_ids that
+  # gave baseline patch_iou=0.8208).
+  eval_sample_id_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  eval_cache_source_jsonl: /home/zfs01/liups/tex2pat-pylate/datasets/valid.jsonl.gz
+  max_samples: 0
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100

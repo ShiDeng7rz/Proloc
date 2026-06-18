@@ -1,0 +1,32 @@
+[
+  {
+    "method": "ProtST-FiLM",
+    "source_json": "residue_classify_esm2_protst_output/test_full_results/ckpt_ep10_step1200.json",
+    "patch_iou": 0.6380258525923177,
+    "domain_patch_iou": 0.6690099405333165,
+    "site_patch_iou": 0.5501426192218595,
+    "best_iou_at_k": 0.6899196479626228,
+    "domain_best_iou_at_k": 0.7127217973374437,
+    "site_best_iou_at_k": 0.6252436562513158,
+    "hit_at_1": 0.7082659006311701,
+    "hit_at_k": 0.7684293575012138,
+    "hit_at_k_iou_0_7": 0.5960916005826186,
+    "residue_auroc": 0.8993164300918579,
+    "residue_f1": 0.6431900138538629
+  },
+  {
+    "method": "Raw-FiLM",
+    "source_json": "residue_classify_esm2_raw_output/test_full_results/final_model.json",
+    "patch_iou": 0.6455739628524654,
+    "domain_patch_iou": 0.685396901404398,
+    "site_patch_iou": 0.5326202232128372,
+    "best_iou_at_k": 0.6915247039719115,
+    "domain_best_iou_at_k": 0.7219541924403712,
+    "site_best_iou_at_k": 0.6052145359427217,
+    "hit_at_1": 0.6995266224308141,
+    "hit_at_k": 0.7475117332901764,
+    "hit_at_k_iou_0_7": 0.6039812267357177,
+    "residue_auroc": 0.9238089323043823,
+    "residue_f1": 0.7040164086267514
+  }
+]

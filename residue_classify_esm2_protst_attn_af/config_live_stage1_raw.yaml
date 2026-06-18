@@ -1,0 +1,119 @@
+# TexPat-AF Stage 1 LIVE RAW — backbone ablation.
+#
+# Same architecture and training schedule as config_live_stage1.yaml, but
+# encoders are **fully raw**:
+#   protein_model: FAIR ESM-2 weights only (no ProtST overlay)
+#   text_encoder.bert: raw PubMedBERT weights (no ProtST text overlay)
+#   text_mlp + residue_mlp / graph_mlp projections: random init (stay frozen
+#     once construction is done — same as the ProtST path)
+#
+# Warm-start is *disabled* — no live-trained raw-attn baseline checkpoint
+# exists, so the head trains from scratch on raw frozen features. Because the
+# baseline head also has no pretrained weights, ``freeze_backbone_stage1`` is
+# implicitly meaningless here (no live-trained representation to protect), and
+# Stage-1 forces the entire head + AdaLN + AF aux head to train jointly from
+# random initialization. We set freeze_backbone_stage1=false to make this
+# explicit.
+#
+# Single epoch ≈ 2h on 4 × 5880 Ada; 10 epoch ≈ 20h. Expected final
+# patch_iou: 0.55-0.70 (significantly below ProtST-Attn baseline 0.78), which
+# directly quantifies the contribution of ProtST contrastive pretraining.
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_live_stage1_raw/
+
+data:
+  use_cache: false
+
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  max_seq_len: 1022
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+proj_dim: 512
+interaction: film
+
+head:
+  use_film: true
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  use_adaln_zero: true
+  use_anchor_free: true
+  af_hidden_dim: 256
+
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+
+  af_decode_method: both
+  af_top_k: 10
+  af_nms_iou: 0.5
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 32
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 5
+  af_max_span_length: 500
+
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+# *** Backbone ablation: NO ProtST overlay anywhere ***
+protst_checkpoint: null
+
+# Raw PubMedBERT weights for text encoder bert.* (no ProtST text overlay).
+raw_text_model_path: /home/zfs01/fanjx/model/BiomedNLP-BiomedBERT-base-uncased-abstract/
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+aux_iou_weight: 0.5
+
+optimizer:
+  lr: 5.0e-4
+  weight_decay: 0.01
+
+train:
+  # No warm-start — no live-trained raw-attn baseline ckpt to load from.
+  # init_checkpoint left unset so _validate_warm_start_required will permit
+  # training from scratch (random-init heads + raw frozen encoders).
+  # If you later run a raw-attn baseline pretraining and want to warm-start
+  # from it, set this field to its best ckpt path.
+
+  # Stage 1 vs 2 distinction is meaningless without a pretrained baseline head:
+  # forcing freeze_backbone_stage1=true would freeze a random-init head and
+  # only the AdaLN+AF would train, which is incoherent. Set to false so the
+  # whole head + AdaLN + AF train jointly.
+  freeze_backbone_stage1: false
+
+  num_epoch: 10
+  save_every: 1
+  save_every_steps: 0
+
+metric_eval:
+  enabled: true
+  max_samples: 0
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100

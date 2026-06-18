@@ -1,0 +1,136 @@
+# Cache-baseline — controlled ablation against TexPat-AF (Ours).
+#
+# Same architecture as the attention baseline (FiLM + xattn + conv + classify),
+# trained on the SAME cached features as Ours, but WITHOUT the AdaLN-zero and
+# Anchor-Free aux head modules. Δ(Ours final - this config's final) attributes
+# purely to AdaLN+AF — every other variable (cache, init ckpt, batch size, lr
+# schedule, epochs) is held fixed.
+#
+# Total epoch budget matches Ours total: 10 (Stage 1) + 5 (Stage 2) = 15. Since
+# this config has no new heads to protect via a frozen-backbone phase, we
+# fine-tune the baseline head directly for all 15 epochs at the same lr as
+# Ours' Stage 2 (1e-4) so the head sees the same number of update steps under
+# the same lr profile.
+#
+# Run after Ours starts (or in parallel on different GPUs):
+#   GPUS=<空闲两卡> CONFIG=residue_classify_esm2_protst_attn_af/config_cache_baseline.yaml \
+#     bash residue_classify_esm2_protst_attn_af/train.sh
+
+output_dir: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_af_output_cache_baseline/
+
+# ============================== Data (identical to Ours) =====================
+data:
+  use_cache: true
+  cache_dir: /home/zfs01/liups/tex2pat_feature_cache/protst_official_v2_packed_det
+
+  train_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/train.jsonl.gz
+  valid_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  max_seq_len: 1022
+  max_text_length: 128
+  batch_size: 64
+  val_batch_size: 16
+  num_workers: 4
+
+# ============================== Protein encoder (frozen) =====================
+protein_model:
+  class: PretrainESM
+  path: /home/zfs01/liups/ProtST-main/scratch/esm-model-weights/
+  model: ESM-2-650M
+  mask_modeling: false
+  output_dim: 512
+  readout: mean
+  use_proj: true
+
+proj_dim: 512
+interaction: film
+
+# ============================== Head =========================================
+# Same as the attention baseline; both extra modules turned OFF — this is the
+# central ablation switch.
+head:
+  use_film: true
+  use_xattn: true
+  use_conv: true
+  num_attn_heads: 4
+  conv_layers: 2
+  conv_kernel: 7
+
+  # ---- THE ablation switches (only difference vs Ours) ----
+  use_adaln_zero: false
+  use_anchor_free: false
+
+  # AF hyperparams kept verbatim so the config schema validator does not trip;
+  # they are dead code when ``use_anchor_free=false`` (no AF head is built).
+  af_hidden_dim: 256
+  af_focal_gamma: 2.0
+  af_boundary_sigma: 2.0
+  af_start_weight: 0.5
+  af_end_weight: 0.5
+  af_length_weight: 0.1
+  af_decode_method: both
+  af_top_k: 10
+  af_nms_iou: 0.5
+  af_start_threshold: 0.3
+  af_end_threshold: 0.3
+  af_max_start_positions: 32
+  af_max_end_positions_per_start: 8
+  af_min_span_length: 5
+  af_max_span_length: 500
+  af_sw_window_sizes: [15, 31, 63, 127, 255]
+
+# Load ProtST overlay weights (silently skips logit_scale / region_attn etc.)
+protst_checkpoint: /home/zfs01/liups/ProtST-main/checkpoints/protst_esm2.pth
+
+freeze_protein_encoder: true
+freeze_text_encoder: true
+
+# ============================== Loss =========================================
+# ProtST in-span path only (BCE + 0.5 * (1 - soft_iou)). No AF loss terms (the
+# AF head doesn't exist when use_anchor_free=false; the composite loss falls
+# back to the plain BCE+soft_iou term).
+aux_iou_weight: 0.5
+
+# ============================== Optimizer ====================================
+# Single param group (no AdaLN sub-group since AdaLN is disabled). lr matches
+# Ours' Stage 2 lr — the comparison is "head fine-tunes under same lr profile,
+# Ours just has 1.7M extra parameters from AdaLN+AF".
+optimizer:
+  lr: 1.0e-4
+  weight_decay: 0.01
+
+# ============================== Training =====================================
+train:
+  # Warm-start from the same live-trained attn baseline checkpoint so this and
+  # Ours share an identical starting point. The fine-tune trajectory diverges
+  # only via the AdaLN/AF modules' absence here.
+  init_checkpoint: /home/zfs01/liups/ProtST-main/residue_classify_esm2_protst_attn_output/ckpt_epoch_9.pth
+
+  # No backbone freeze — there are no new heads to protect from random-init
+  # noise gradients. When use_adaln_zero=false AND use_anchor_free=false, the
+  # ``_freeze_backbone_stage1`` helper is a no-op even if this flag is True,
+  # but we set False explicitly for clarity.
+  freeze_backbone_stage1: false
+
+  # 15 epochs to match Ours (Stage 1 + Stage 2 = 10 + 5).
+  num_epoch: 15
+  save_every: 1
+  save_every_steps: 0
+
+# ============================== Metric eval ===================================
+# Same eval protocol as Ours so the two patch_iou numbers are directly
+# comparable. AF-specific metrics (af_*, sw_*) will be absent in the output
+# because use_anchor_free=false; only ProtST standard metrics (patch_iou,
+# hit_at_1, hit_at_k, residue_auroc, residue_f1) are emitted.
+metric_eval:
+  enabled: true
+  eval_sample_id_file: /home/zfs01/fanjx/data/clean_domin_site/data/benchmark_build/v1/final_explicit/valid_5k.jsonl.gz
+  eval_cache_source_jsonl: /home/zfs01/liups/tex2pat-pylate/datasets/valid.jsonl.gz
+  max_samples: 0
+  top_k: 10
+  threshold: 0.5
+  smoothing: 9
+  batch_size: 16
+  num_workers: 2
+
+max_grad_norm: 1.0
+log_interval: 100
